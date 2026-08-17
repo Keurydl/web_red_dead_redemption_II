@@ -1,0 +1,572 @@
+---
+// Actos de la historia de RDR2
+const storyActs = [
+  {
+    id: 'act-0',
+    number: 'PRÓLOGO',
+    title: 'Colter, 1899',
+    subtitle: 'El Comienzo del Fin',
+    quote: '"Somos más fantasmas que hombres ahora."',
+    quoteAuthor: '— Arthur Morgan',
+    narrative: 'Tras un atraco fallido en Blackwater, la banda de Van der Linde huye con todo el ejército federal pisándoles los talones. En plena tormenta de nieve en las montañas de Ambarino, el grupo lucha por sobrevivir.',
+    themeColor: '#4a7fa5',
+    year: '1899',
+    season: 'Invierno',
+    icon: '❄️',
+    relatedBiome: 'Ambarino',
+    relatedBiomeImage: '/videos/ambarino-bg.mp4',
+    relatedBiomeIcon: '❄️',
+    relatedBiomeName: 'Ambarino - Las Cumbres Nevadas'
+  },
+  {
+    id: 'act-1',
+    number: 'CAPÍTULO I — II',
+    title: 'Horseshoe Overlook',
+    subtitle: 'La Última Banda',
+    quote: '"Podemos hacer una última gran jugada y retirarnos."',
+    quoteAuthor: '— Dutch van der Linde',
+    narrative: 'La banda se establece en los verdes valles de New Hanover. Dutch insiste en un último golpe maestro que les permita reunir suficiente dinero para escapar. Arthur ejecuta sus órdenes sin cuestionarlas... por ahora.',
+    themeColor: '#8b6914',
+    year: '1899',
+    season: 'Primavera',
+    icon: '🌾',
+    relatedBiome: 'New Hanover',
+    relatedBiomeImage: '/videos/new-hanover-bg.mp4',
+    relatedBiomeIcon: '🌾',
+    relatedBiomeName: 'New Hanover - El Corazón de la Frontera'
+  },
+  {
+    id: 'act-2',
+    number: 'CAPÍTULO III — IV',
+    title: 'Clemens Point — Shady Belle',
+    subtitle: 'La Espiral Descendente',
+    quote: '"Hay que tener fe, Arthur. Siempre hay un plan."',
+    quoteAuthor: '— Dutch van der Linde',
+    narrative: 'Los planes de Dutch se vuelven cada vez más erráticos y caóticos. La banda se fractura por dentro. Lenny cae. La traición de Micah comienza a tomar forma. El sueño de Dutch empieza a deshacerse.',
+    themeColor: '#8b3a14',
+    year: '1899',
+    season: 'Verano',
+    icon: '🔥',
+    relatedBiome: 'Lemoyne',
+    relatedBiomeImage: '/videos/lemoyne-bg.mp4',
+    relatedBiomeIcon: '🌿',
+    relatedBiomeName: 'Lemoyne - El Sur Salvaje'
+  },
+  {
+    id: 'act-3',
+    number: 'CAPÍTULO V',
+    title: 'Guarma',
+    subtitle: 'Tierra Extraña, Sangre Familiar',
+    quote: '"Siempre escogemos el camino equivocado, Dutch."',
+    quoteAuthor: '— Arthur Morgan',
+    narrative: 'Atrapados en la isla caribeña de Guarma tras un naufragio, la banda de Van der Linde se enfrenta a un régimen colonial brutal. Arthur comienza a ver la realidad de Dutch: un hombre que ya no lidera, sino que huye.',
+    themeColor: '#2d6e3a',
+    year: '1899',
+    season: 'Verano',
+    icon: '🌊',
+    relatedBiome: 'West Elizabeth',
+    relatedBiomeImage: '/videos/west-elizabeth-bg.mp4',
+    relatedBiomeIcon: '🌲',
+    relatedBiomeName: 'West Elizabeth - La Tierra de la Expansión'
+  },
+  {
+    id: 'act-4',
+    number: 'CAPÍTULO VI',
+    title: 'Beaver Hollow',
+    subtitle: 'La Redención de Arthur Morgan',
+    quote: '"Soy un hombre malo y nunca seré otra cosa. Pero también haré lo que pueda."',
+    quoteAuthor: '— Arthur Morgan',
+    narrative: 'Arthur ha sido diagnosticado con tuberculosis. Mientras los agentes Pinkerton cierran el cerco, la banda se disuelve en traición, paranoia y desesperación. Arthur debe elegir: salvar su alma o salvar a Dutch.',
+    themeColor: '#cc0000',
+    year: '1899',
+    season: 'Otoño',
+    icon: '🌅',
+    relatedBiome: 'New Hanover',
+    relatedBiomeImage: '/videos/new-hanover-bg.mp4',
+    relatedBiomeIcon: '🌾',
+    relatedBiomeName: 'New Hanover - El Corazón de la Frontera'
+  },
+  {
+    id: 'epilogue',
+    number: 'EPÍLOGO',
+    title: 'Beecher\'s Hope, 1907',
+    subtitle: 'El Precio de la Redención',
+    quote: '"No construiste esto para nada, John. Todo tiene un precio."',
+    quoteAuthor: '— Uncle',
+    narrative: 'Ocho años después, John Marston intenta una vida honesta como granjero. Pero el pasado nunca muere. La historia de Red Dead Redemption comienza a tomar forma, y el ciclo de violencia se prepara para cerrarse.',
+    themeColor: '#c45c14',
+    year: '1907',
+    season: 'Nueva Era',
+    icon: '🌄',
+    relatedBiome: 'New Austin',
+    relatedBiomeImage: '/videos/new-austin-bg.mp4',
+    relatedBiomeIcon: '🏜️',
+    relatedBiomeName: 'New Austin - El Desierto de la Redención'
+  }
+];
+---
+
+<section class="story-section" id="historia">
+  <div class="story-container">
+    <!-- Encabezado -->
+    <header class="story-header">
+      <div class="story-badge font-rdr">NARRATIVA · 6 CAPÍTULOS</div>
+      <h2 class="story-title font-rdr">LA HISTORIA DE ARTHUR MORGAN</h2>
+      <p class="story-subtitle">
+        Una épica del ocaso de los forajidos. Un hombre que buscó la redención demasiado tarde, y la encontró de todas formas.
+      </p>
+    </header>
+
+    <!-- Timeline Vertical de Scroll Storytelling -->
+    <div class="story-timeline" id="storyTimeline">
+      <div class="timeline-line"></div>
+
+      {storyActs.map((act, i) => (
+        <div 
+          class={`story-act ${i % 2 === 0 ? 'act-left' : 'act-right'}`}
+          data-act-id={act.id}
+          style={`--act-color: ${act.themeColor}`}
+        >
+          <!-- Nodo en la línea de tiempo -->
+          <div class="timeline-node">
+            <span class="node-icon">{act.icon}</span>
+          </div>
+
+          <!-- Tarjeta del Acto -->
+          <div class="act-card">
+            <!-- Metadatos superiores -->
+            <div class="act-meta">
+              <span class="act-number font-rdr">{act.number}</span>
+              <span class="act-year font-rdr">{act.year} · {act.season}</span>
+            </div>
+
+            <div class="act-card-inner">
+              <div class="act-header">
+                <h3 class="act-title font-rdr">{act.title}</h3>
+                <p class="act-subtitle">{act.subtitle}</p>
+              </div>
+
+              <div class="act-divider"></div>
+
+              <p class="act-narrative">{act.narrative}</p>
+
+              <blockquote class="act-quote">
+                <p class="quote-text">"{act.quote}"</p>
+                <footer class="quote-footer font-rdr">{act.quoteAuthor}</footer>
+              </blockquote>
+
+              {/* Imagen relacionada con el bioma */}
+              {act.relatedBiomeImage && (
+                <div class="related-biome-section">
+                  <div class="related-biome-header">
+                    <span class="related-biome-icon">{act.relatedBiomeIcon}</span>
+                    <span class="related-biome-label font-rdr">BIOMAS RELACIONADOS</span>
+                  </div>
+                  <div class="related-biome-card">
+                    <div class="biome-thumbnail">
+                      <video
+                        class="biome-video"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        aria-hidden="true"
+                      >
+                        <source src={act.relatedBiomeImage} type="video/mp4" />
+                      </video>
+                      <div class="biome-overlay">
+                        <span class="biome-icon">{act.relatedBiomeIcon}</span>
+                        <span class="biome-name">{act.relatedBiomeName}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Cierre épico de la sección -->
+    <div class="story-closing">
+      <p class="closing-text font-rdr">
+        "Finis Coronat Opus"<br/>
+        <span class="closing-sub">El final corona la obra — 1899</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story-section {
+    padding: 8rem 2rem;
+    background: linear-gradient(to bottom, #0a0a0a 0%, #050505 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fondo sutil con textura de partículas */
+  .story-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(204,0,0,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(139,105,20,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .story-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ── Encabezado ─────────────────────────────────────────────── */
+  .story-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 5rem;
+  }
+
+  .story-badge {
+    color: var(--rdr-red);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    border: 1px solid var(--rdr-red);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    background: rgba(204, 0, 0, 0.08);
+    display: inline-block;
+  }
+
+  .story-title {
+    font-size: 2.8rem;
+    color: #ffffff;
+    letter-spacing: 3px;
+  }
+
+  .story-subtitle {
+    font-size: 1.1rem;
+    color: #aaaaaa;
+    max-width: 580px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── Timeline ───────────────────────────────────────────────── */
+  .story-timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  /* La línea central vertical */
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(204,0,0,0.6) 10%, rgba(204,0,0,0.3) 90%, transparent);
+    transform: translateX(-50%);
+  }
+
+  /* ── Cada Acto de la Historia ───────────────────────────────── */
+  .story-act {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: start;
+    margin-bottom: 5rem;
+    opacity: 0;           /* Se revelará con GSAP al hacer scroll */
+    transform: translateY(40px);
+  }
+
+  /* Acto alineado a la izquierda */
+  .act-left {
+    grid-template-areas: "card node empty";
+  }
+
+  .act-left .act-card {
+    grid-area: card;
+    margin-right: 2rem;
+  }
+
+  .act-left .timeline-node {
+    grid-area: node;
+  }
+
+  /* Acto alineado a la derecha */
+  .act-right {
+    grid-template-areas: "empty node card";
+  }
+
+  .act-right .act-card {
+    grid-area: card;
+    margin-left: 2rem;
+  }
+
+  .act-right .timeline-node {
+    grid-area: node;
+  }
+
+  /* Nodo del Timeline */
+  .timeline-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #111111;
+    border: 2px solid var(--act-color);
+    box-shadow: 0 0 20px var(--act-color), 0 0 40px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 2;
+    transition: box-shadow 0.4s ease;
+    align-self: center;
+  }
+
+  .node-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  /* Tarjeta del Acto */
+  .act-card {
+    background: rgba(15, 15, 15, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 3px solid var(--act-color);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .act-card:hover {
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(var(--act-color), 0.15);
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .act-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    background: rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .act-number {
+    font-size: 0.8rem;
+    color: var(--act-color);
+    letter-spacing: 2px;
+  }
+
+  .act-year {
+    font-size: 0.75rem;
+    color: #666666;
+    letter-spacing: 1.5px;
+  }
+
+  .act-card-inner {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .act-title {
+    font-size: 1.6rem;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+  }
+
+  .act-subtitle {
+    font-size: 0.95rem;
+    color: var(--act-color);
+    letter-spacing: 1px;
+  }
+
+  .act-divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--act-color), transparent);
+    opacity: 0.6;
+  }
+
+  .act-narrative {
+    font-size: 0.98rem;
+    color: #cccccc;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .act-quote {
+    background: rgba(0,0,0,0.4);
+    border-left: 3px solid var(--act-color);
+    padding: 1rem 1.2rem;
+    border-radius: 0 3px 3px 0;
+    margin: 0;
+  }
+
+  .quote-text {
+    font-size: 1rem;
+    color: #eeeeee;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .quote-footer {
+    font-size: 0.8rem;
+    color: var(--act-color);
+    letter-spacing: 1.5px;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* ── Biomas Relacionados ─────────────────────────────────────── */
+  .related-biome-section {
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.2rem;
+  }
+
+  .related-biome-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .related-biome-icon {
+    font-size: 1.1rem;
+  }
+
+  .related-biome-label {
+    font-size: 0.8rem;
+    color: #aaaaaa;
+    letter-spacing: 1.5px;
+  }
+
+  .related-biome-card {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .related-biome-card:hover {
+    border-color: var(--act-color);
+    background: rgba(0, 0, 0, 0.65);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px var(--act-color);
+  }
+
+  .biome-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .biome-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    filter: brightness(0.7);
+  }
+
+  .biome-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+    z-index: 2;
+  }
+
+  .biome-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  }
+
+  .biome-name {
+    font-size: 0.85rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+  }
+
+  /* ── Cierre ─────────────────────────────────────────────────── */
+  .story-closing {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    border-top: 1px solid rgba(204,0,0,0.2);
+    margin-top: 2rem;
+  }
+
+  .closing-text {
+    font-size: 1.8rem;
+    color: rgba(204, 0, 0, 0.6);
+    letter-spacing: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .closing-sub {
+    font-size: 0.85rem;
+    color: #555555;
+    letter-spacing: 2px;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .story-act {
+      grid-template-columns: 1fr;
+      grid-template-areas: "node" "card" !important;
+      text-align: left;
+    }
+
+    .act-left .act-card,
+    .act-right .act-card {
+      margin: 0;
+      margin-top: 1rem;
+    }
+
+    .timeline-line {
+      display: none;
+    }
+
+    .timeline-node {
+      margin: 0 auto;
+    }
+
+    .story-title {
+      font-size: 2rem;
+    }
+  }
+</style>

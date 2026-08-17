@@ -1,0 +1,99 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Red Dead Redemption II",
+  description = "Página web interactiva inspirada en Red Dead Redemption II",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Carga de la tipografía oficial RDR2 vía @font-face */
+  @font-face {
+    font-family: "Chinese Rocks";
+    src: url("/src/assets/Imagenes/Tipografia/chinese-rocks-rg.ttf")
+      format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Variables del Sistema de Diseño RDR2 */
+  :root {
+    --bg-dark: #111111;
+    --text-light: #eeeeee;
+    --rdr-red: #cc0000;
+    --font-heading: "Chinese Rocks", sans-serif;
+  }
+
+  /* Reset global */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Jerarquía de Títulos y elementos con la tipografía RDR2 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-rdr {
+    font-family: var(--font-heading);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Selección de texto al estilo RDR2 */
+  ::selection {
+    background-color: var(--rdr-red);
+    color: #ffffff;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,757 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import CharacterCard from "../components/CharacterCard.astro";
+import CharacterDetail from "../components/CharacterDetail.astro";
+import StoryTimeline from "../components/StoryTimeline.astro";
+import WorldMap from "../components/WorldMap.astro";
+import { characters } from "../data/characters";
+import { Image } from "astro:assets";
+
+const arthur = characters.find((c) => c.id === "arthur-morgan") || characters[0];
+const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characters[2];
+---
+
+<Layout
+  title="Red Dead Redemption II | Rockstar Games - La Banda de Van der Linde"
+>
+  <!-- Navegación Fija Superior -->
+  <Navbar />
+
+  <!-- Sección Hero / Portada Principal -->
+  <Hero />
+
+  <main>
+    <!-- Sección Grid de Personajes: La Banda de Van der Linde -->
+    <section class="characters-section" id="personajes">
+      <div class="section-container">
+        <header class="section-header">
+          <div class="header-badge font-rdr">BANDA DE VAN DER LINDE</div>
+          <h2 class="section-title font-rdr">FORAJIDOS PARA SIEMPRE</h2>
+          <p class="section-subtitle">
+            Un grupo de renegados, ladrones y parias unidos por el carismático
+            Dutch van der Linde. Huyendo de los agentes federales y de los
+            mejores cazadores de recompensas del país.
+          </p>
+          <div class="header-divider"></div>
+        </header>
+
+        <!-- Showcase Destacado Estilo Rockstar Games (Leonida Page) -->
+        <div class="featured-showcase">
+          <!-- Tarjeta Destacada 1: Arthur Morgan -->
+          <div class="showcase-card showcase-left" data-open-modal={arthur.id}>
+            <div class="showcase-visual">
+              <Image src={arthur.bgImage} alt="Fondo Arthur" class="showcase-bg" width={700} />
+              <Image src={arthur.image} alt="Arthur Morgan" class="showcase-render" width={550} />
+            </div>
+            <div class="showcase-content">
+              <span class="showcase-badge font-rdr">EJECUTOR PRINCIPAL</span>
+              <h3 class="showcase-quote font-rdr">"El honor es lo único que nos queda."</h3>
+              <p class="showcase-text">
+                Arthur Morgan es la mano derecha de Dutch y el corazón operativo de la banda. Guiado por su propio código moral en una era implacable donde el salvaje oeste agoniza.
+              </p>
+              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta Destacada 2: Dutch van der Linde -->
+          <div class="showcase-card showcase-right" data-open-modal={dutch.id}>
+            <div class="showcase-content">
+              <span class="showcase-badge font-rdr">LÍDER VISIONARIO</span>
+              <h3 class="showcase-quote font-rdr">"Tengo un plan... solo necesitamos más tiempo."</h3>
+              <p class="showcase-text">
+                El carismático e idealista líder de los forajidos. Sueña con un refugio libre de las garras del progreso salvaje y luchará hasta el final por defender a su familia elegida.
+              </p>
+              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button>
+            </div>
+            <div class="showcase-visual">
+              <Image src={dutch.bgImage} alt="Fondo Dutch" class="showcase-bg" width={700} />
+              <Image src={dutch.image} alt="Dutch van der Linde" class="showcase-render" width={550} />
+            </div>
+          </div>
+        </div>
+
+        <!-- Encabezado de Grid Completo -->
+        <div class="grid-section-header">
+          <h3 class="grid-subtitle font-rdr">TODOS LOS INTEGRANTES DE LA BANDA</h3>
+          <p class="grid-subtext">Explora la lista completa de los 20 miembros de la banda de Van der Linde.</p>
+        </div>
+
+        <!-- Grid de Tarjetas de los 20 Personajes -->
+        <div class="characters-grid">
+          {
+            characters.map((character) => (
+              <CharacterCard character={character} />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Historia: Scroll Storytelling -->
+    <StoryTimeline />
+
+    <!-- Sección del Mapa del Mundo: Regiones de RDR2 -->
+    <WorldMap />
+  </main>
+
+  <!-- Modal Interactivo de Ficha de Personaje -->
+  <CharacterDetail characters={characters} />
+
+  <!-- Pie de Página / Footer Oficial -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-star">★</span>
+        <span class="footer-logo-text font-rdr">ROCKSTAR GAMES</span>
+      </div>
+      <p class="footer-copyright">
+        © Rockstar Games, Inc. Red Dead Redemption II, marcas comerciales y
+        logotipos son propiedad de Take-Two Interactive. Proyecto fan-made
+        interactivo.
+      </p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Sección de Personajes */
+  .characters-section {
+    padding: 6rem 2rem;
+    background:
+      radial-gradient(
+        ellipse at 50% 20%,
+        rgba(204, 0, 0, 0.06) 0%,
+        transparent 55%
+      ),
+      linear-gradient(to bottom, #111111 0%, #0d0d0d 50%, #111111 100%);
+    position: relative;
+  }
+
+  /* Viñeta oscura superior para transición cinematográfica desde el Hero */
+  .characters-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(to bottom, #0a0a0a 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .characters-section::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(to top, #050505 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 4rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .header-badge {
+    color: var(--rdr-red);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    border: 1px solid var(--rdr-red);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    background: rgba(204, 0, 0, 0.1);
+  }
+
+  .section-title {
+    font-size: 3rem;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: #aaaaaa;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--rdr-red);
+    margin-top: 1rem;
+  }
+
+  /* Showcase Destacado Estilo Rockstar Leonida */
+  .featured-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .showcase-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: #141414;
+    border: 1px solid rgba(204, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .showcase-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rdr-red);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(204, 0, 0, 0.3);
+  }
+
+  .showcase-visual {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #0a0a0a;
+  }
+
+  .showcase-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35) contrast(1.2);
+    transition: transform 0.6s ease;
+  }
+
+  .showcase-card:hover .showcase-bg {
+    transform: scale(1.08);
+    filter: brightness(0.45);
+  }
+
+  .showcase-render {
+    position: relative;
+    z-index: 2;
+    max-height: 95%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.9));
+    transition: transform 0.4s ease;
+  }
+
+  .showcase-card:hover .showcase-render {
+    transform: scale(1.04) translateY(-4px);
+  }
+
+  .showcase-content {
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
+  }
+
+  .showcase-badge {
+    color: var(--rdr-red);
+    font-size: 0.8rem;
+    letter-spacing: 2.5px;
+    border: 1px solid var(--rdr-red);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(204, 0, 0, 0.1);
+  }
+
+  .showcase-quote {
+    font-size: 2rem;
+    line-height: 1.25;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+  }
+
+  .showcase-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #bbbbbb;
+    font-weight: 300;
+  }
+
+  .showcase-btn {
+    margin-top: 0.8rem;
+    background: transparent;
+    color: var(--rdr-red);
+    border: 1px solid var(--rdr-red);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .showcase-card:hover .showcase-btn {
+    background: var(--rdr-red);
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.5);
+  }
+
+  .grid-section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .grid-subtitle {
+    font-size: 1.8rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+  }
+
+  .grid-subtext {
+    font-size: 0.95rem;
+    color: #888888;
+    margin-top: 0.4rem;
+  }
+
+  /* Grid Responsive */
+  .characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.2rem;
+  }
+
+  @media (max-width: 900px) {
+    .showcase-card {
+      grid-template-columns: 1fr;
+    }
+    .showcase-left .showcase-visual {
+      order: 1;
+    }
+    .showcase-left .showcase-content {
+      order: 2;
+    }
+    .showcase-right .showcase-content {
+      order: 2;
+    }
+    .showcase-right .showcase-visual {
+      order: 1;
+    }
+    .showcase-visual {
+      height: 280px;
+    }
+    .showcase-content {
+      padding: 2rem 1.5rem;
+    }
+    .showcase-quote {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Sección Lore / Historia */
+
+  /* Sección Lore / Historia */
+  .lore-section {
+    padding: 8rem 2rem;
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(204, 0, 0, 0.15) 0%,
+        transparent 70%
+      ),
+      #0a0a0a;
+    border-top: 1px solid rgba(204, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(204, 0, 0, 0.2);
+  }
+
+  .lore-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .lore-card {
+    background: #141414;
+    border: 1px solid rgba(204, 0, 0, 0.4);
+    padding: 3.5rem;
+    border-radius: 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  }
+
+  .lore-badge {
+    color: #ffd700;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+  }
+
+  .lore-title {
+    font-size: 2.2rem;
+    color: #ffffff;
+    letter-spacing: 2.5px;
+  }
+
+  .lore-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #cccccc;
+    font-weight: 300;
+  }
+
+  .lore-quote {
+    font-size: 1.5rem;
+    color: var(--rdr-red);
+    letter-spacing: 1.5px;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .quote-author {
+    font-size: 0.9rem;
+    color: #888888;
+    letter-spacing: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    background: #080808;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .footer-star {
+    color: #ffd700;
+  }
+
+  .footer-copyright {
+    font-size: 0.85rem;
+    color: #666666;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2.2rem;
+    }
+    .lore-card {
+      padding: 2rem 1.5rem;
+    }
+    .characters-grid {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+</style>
+
+<!-- Animaciones GSAP ScrollTrigger para las secciones de la Home -->
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+  // ─── Sección de Personajes: Header ────────────────────────────────────────
+  gsap.from(".header-badge", {
+    scrollTrigger: {
+      trigger: ".section-header",
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+    duration: 0.7,
+    y: 20,
+    opacity: 0,
+    ease: "power2.out",
+  });
+
+  gsap.from(".section-title", {
+    scrollTrigger: {
+      trigger: ".section-header",
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+    duration: 1,
+    y: 40,
+    opacity: 0,
+    ease: "power3.out",
+    delay: 0.15,
+  });
+
+  gsap.from(".section-subtitle", {
+    scrollTrigger: {
+      trigger: ".section-header",
+      start: "top 80%",
+      toggleActions: "play none none reverse",
+    },
+    duration: 0.8,
+    y: 20,
+    opacity: 0,
+    ease: "power2.out",
+    delay: 0.3,
+  });
+
+  // Línea divisora: se expande de izquierda a derecha
+  gsap.from(".header-divider", {
+    scrollTrigger: {
+      trigger: ".section-header",
+      start: "top 78%",
+    },
+    duration: 0.9,
+    scaleX: 0,
+    transformOrigin: "left center",
+    ease: "power3.inOut",
+    delay: 0.45,
+  });
+
+  // ─── Showcase Destacado de Personajes ────────────────────────────────────
+  gsap.from(".showcase-card", {
+    scrollTrigger: {
+      trigger: ".featured-showcase",
+      start: "top 85%",
+      once: true,
+    },
+    duration: 0.9,
+    y: 45,
+    autoAlpha: 0,
+    stagger: 0.25,
+    ease: "power3.out",
+    clearProps: "all",
+  });
+
+  // ─── Grid de Tarjetas de Personajes: Entrada Escalonada y Segura ───────────
+  gsap.from(".character-card", {
+    scrollTrigger: {
+      trigger: ".characters-grid",
+      start: "top 88%",
+      once: true,
+    },
+    duration: 0.8,
+    y: 40,
+    autoAlpha: 0,
+    scale: 0.96,
+    stagger: {
+      amount: 1.0,
+      from: "start",
+      grid: "auto",
+    },
+    ease: "power2.out",
+    clearProps: "all",
+  });
+
+  // Refrescar ScrollTrigger cuando la página e imágenes se carguen completamente
+  window.addEventListener("load", () => {
+    ScrollTrigger.refresh();
+  });
+
+  // ─── StoryTimeline: Revelación Cinmática de cada Acto ─────────────────────
+  // La línea de tiempo se "dibuja" desde arriba hacia abajo al entrar al viewport
+  // scrub: 1.8 → movimiento pesado, fluido y extremadamente cinemático
+  gsap.from(".timeline-line", {
+    scrollTrigger: {
+      trigger: ".story-timeline",
+      start: "top 85%",
+      end: "bottom 15%",
+      scrub: 1.8,
+    },
+    scaleY: 0,
+    transformOrigin: "top center",
+    ease: "none",
+  });
+
+  // Cada acto de la historia se revela al hacer scroll (alternado izq/der)
+  // Los actos de la izquierda entran desde la izquierda, los de la derecha desde la derecha
+  document.querySelectorAll(".story-act").forEach((act) => {
+    const isLeft = act.classList.contains("act-left");
+
+    gsap.to(act, {
+      scrollTrigger: {
+        trigger: act,
+        start: "top 82%",
+        toggleActions: "play none none reverse",
+      },
+      duration: 0.9,
+      x: 0,
+      y: 0,
+      opacity: 1,
+      ease: "power2.out",
+    });
+
+    // Posición inicial diferente según la columna (sin modificar el CSS existente)
+    gsap.set(act, {
+      x: isLeft ? -40 : 40,
+      y: 30,
+      opacity: 0,
+    });
+  });
+
+  // El nodo del timeline (ícono) hace un "ping" al aparecer
+  document.querySelectorAll(".timeline-node").forEach((node) => {
+    gsap.from(node, {
+      scrollTrigger: {
+        trigger: node,
+        start: "top 85%",
+      },
+      duration: 0.6,
+      scale: 0,
+      opacity: 0,
+      ease: "back.out(2)",
+      delay: 0.2,
+    });
+  });
+
+  // ─── WorldMap: Animaciones del Mapa de Regiones ───────────────────────────
+  gsap.from(".worldmap-badge", {
+    scrollTrigger: {
+      trigger: ".worldmap-header",
+      start: "top 85%",
+    },
+    duration: 0.7,
+    y: 20,
+    opacity: 0,
+    ease: "power2.out",
+  });
+
+  gsap.from(".worldmap-title", {
+    scrollTrigger: {
+      trigger: ".worldmap-header",
+      start: "top 85%",
+    },
+    duration: 1,
+    y: 35,
+    opacity: 0,
+    ease: "power3.out",
+    delay: 0.15,
+  });
+
+  // Los tabs de regiones entran en stagger como botones de menú
+  gsap.from(".region-tab", {
+    scrollTrigger: {
+      trigger: ".region-tabs",
+      start: "top 88%",
+    },
+    duration: 0.5,
+    y: 15,
+    opacity: 0,
+    stagger: 0.1,
+    ease: "power2.out",
+  });
+
+  // El panel activo entra con un efecto de zoom sutil
+  gsap.from(".region-panel.active", {
+    scrollTrigger: {
+      trigger: ".region-panels",
+      start: "top 80%",
+    },
+    duration: 0.8,
+    scale: 0.98,
+    opacity: 0,
+    ease: "power2.out",
+  });
+
+  // Las tarjetas de datos del mapa entran en stagger al hacer scroll
+  gsap.from(".region-panel.active .data-card", {
+    scrollTrigger: {
+      trigger: ".region-panels",
+      start: "top 75%",
+    },
+    duration: 0.6,
+    y: 30,
+    opacity: 0,
+    stagger: 0.12,
+    ease: "power2.out",
+  });
+
+  // ─── Navbar: Se oscurece al hacer scroll ──────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "body",
+    start: "80px top",
+    end: "99999px top",
+    onEnter: () => {
+      const navbar = document.getElementById("navbar");
+      if (navbar) {
+        navbar.style.background = "rgba(10, 10, 10, 0.97)";
+        navbar.style.borderBottomColor = "rgba(204, 0, 0, 0.5)";
+        navbar.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.8)";
+      }
+    },
+    onLeaveBack: () => {
+      const navbar = document.getElementById("navbar");
+      if (navbar) {
+        navbar.style.background = "rgba(17, 17, 17, 0.85)";
+        navbar.style.borderBottomColor = "rgba(204, 0, 0, 0.3)";
+        navbar.style.boxShadow = "none";
+      }
+    },
+  });
+
+  // ─── Scroll Suave para enlaces del Navbar (#historia, #mundo, #personajes) ─
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetId = (anchor as HTMLAnchorElement).getAttribute("href");
+      if (!targetId || targetId === "#") return; // Ignorar enlace del logo
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        const navbarHeight = 80;
+        const targetPos =
+          (targetEl as HTMLElement).getBoundingClientRect().top +
+          window.scrollY -
+          navbarHeight;
+        gsap.to(window, {
+          duration: 1.2,
+          scrollTo: { y: targetPos },
+          ease: "power3.inOut",
+        });
+      }
+    });
+  });
+</script>

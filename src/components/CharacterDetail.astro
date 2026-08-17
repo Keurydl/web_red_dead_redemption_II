@@ -1,0 +1,444 @@
+---
+import { Image } from 'astro:assets';
+import type { Character } from '../data/characters';
+
+interface Props {
+  characters: Character[];
+}
+
+const { characters } = Astro.props;
+---
+
+<div class="character-modal-overlay" id="characterModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+
+  <div class="modal-container">
+    <!-- Botón de Cierre -->
+    <button class="btn-close-modal" id="btnCloseModal" aria-label="Cerrar ventana">
+      ✕
+    </button>
+
+    <!-- Navegación entre personajes -->
+    <button class="modal-nav btn-prev" id="btnPrevChar" aria-label="Personaje anterior">
+      ❮
+    </button>
+    <button class="modal-nav btn-next" id="btnNextChar" aria-label="Personaje siguiente">
+      ❯
+    </button>
+
+    <!-- Contenido dinámico del personaje -->
+    {characters.map((char) => (
+      <div 
+        class="modal-character-content" 
+        data-modal-id={char.id}
+        style={`--modal-color: ${char.themeColor}`}
+      >
+        <!-- Columna Izquierda: Render Visual Grande -->
+        <div class="modal-visual-col">
+          <div class="modal-bg-wrapper">
+            <Image 
+              src={char.bgImage} 
+              alt={char.name} 
+              class="modal-bg-img"
+              width={700}
+            />
+            <div class="modal-bg-overlay"></div>
+          </div>
+          <Image 
+            src={char.image} 
+            alt={char.name} 
+            class="modal-render-img"
+            width={600}
+          />
+        </div>
+
+        <!-- Columna Derecha: Información Completa -->
+        <div class="modal-info-col">
+          <div class="modal-header-info">
+            <span class="modal-alias font-rdr">{char.alias}</span>
+            <h2 class="modal-name font-rdr">{char.name}</h2>
+            <div class="modal-role-badge font-rdr">{char.role}</div>
+          </div>
+
+          <div class="modal-divider"></div>
+
+          <div class="modal-bio">
+            <h4 class="bio-title font-rdr">BIOGRAFÍA DEL FORAJIDO</h4>
+            <p class="bio-text">{char.description}</p>
+          </div>
+
+          <div class="modal-footer-stats">
+            <div class="stat-box">
+              <span class="stat-label font-rdr">BANDA</span>
+              <span class="stat-value">Van der Linde</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label font-rdr">ESTADO</span>
+              <span class="stat-value">Buscado (1899)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label font-rdr">RECOMPENSA</span>
+              <span class="stat-value font-rdr">$5,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .character-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .character-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at center, rgba(10, 10, 10, 0.85) 0%, rgba(5, 5, 5, 0.97) 100%),
+      rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .modal-container {
+    position: relative;
+    z-index: 2010;
+    width: 90%;
+    max-width: 1100px;
+    height: 80vh;
+    max-height: 700px;
+    background: #0f0f0f;
+    border: 1px solid rgba(204, 0, 0, 0.45);
+    border-radius: 2px;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.95),
+      0 0 80px rgba(0, 0, 0, 0.6),
+      0 0 50px rgba(204, 0, 0, 0.25);
+    overflow: hidden;
+  }
+
+  /* Viñeta interna para dar tono sombrío al modal */
+  .modal-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 2020;
+  }
+
+  .btn-close-modal {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    z-index: 2030;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 1.4rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .btn-close-modal:hover {
+    background: var(--rdr-red);
+    border-color: var(--rdr-red);
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2030;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 1.2rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .btn-prev { left: 1rem; }
+  .btn-next { right: 1rem; }
+
+  .modal-nav:hover {
+    background: var(--rdr-red);
+    border-color: var(--rdr-red);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  /* Contenido del personaje */
+  .modal-character-content {
+    display: none;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-character-content.active {
+    display: grid;
+    animation: fadeInModal 0.4s ease forwards;
+  }
+
+  @keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Columna Visual */
+  .modal-visual-col {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .modal-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .modal-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) contrast(1.2) sepia(0.2);
+  }
+
+  .modal-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent 60%, #141414 100%),
+                linear-gradient(to top, rgba(20,20,20,0.9) 0%, transparent 60%);
+  }
+
+  .modal-render-img {
+    position: relative;
+    z-index: 2;
+    max-height: 92%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px var(--modal-color, rgba(204, 0, 0, 0.4)));
+  }
+
+  /* Columna Info */
+  .modal-info-col {
+    padding: 3.5rem 3rem 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .modal-alias {
+    font-size: 0.9rem;
+    color: var(--modal-color, var(--rdr-red));
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.3rem 0.8rem;
+    border-left: 3px solid var(--modal-color, var(--rdr-red));
+    display: inline-block;
+  }
+
+  .modal-name {
+    font-size: 2.5rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-top: 0.5rem;
+  }
+
+  .modal-role-badge {
+    font-size: 0.95rem;
+    color: #cccccc;
+    letter-spacing: 1.5px;
+    margin-top: 0.2rem;
+  }
+
+  .modal-divider {
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(to right, var(--modal-color, var(--rdr-red)), transparent);
+    margin: 1.2rem 0;
+  }
+
+  .bio-title {
+    font-size: 1rem;
+    color: #888888;
+    letter-spacing: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .bio-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #dddddd;
+    font-weight: 300;
+  }
+
+  .modal-footer-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: #888888;
+    letter-spacing: 1px;
+  }
+
+  .stat-value {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  @media (max-width: 850px) {
+    .modal-container {
+      height: 90vh;
+      max-height: 90vh;
+    }
+    .modal-character-content {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .modal-visual-col {
+      height: 250px;
+    }
+    .modal-info-col {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('characterModal');
+    const backdrop = document.getElementById('modalBackdrop');
+    const btnClose = document.getElementById('btnCloseModal');
+    const btnPrev = document.getElementById('btnPrevChar');
+    const btnNext = document.getElementById('btnNextChar');
+    const characterContents = document.querySelectorAll('.modal-character-content');
+
+    let currentIndex = 0;
+    const totalCharacters = characterContents.length;
+
+    function openModal(id: string) {
+      characterContents.forEach((el, idx) => {
+        if (el.getAttribute('data-modal-id') === id) {
+          el.classList.add('active');
+          currentIndex = idx;
+        } else {
+          el.classList.remove('active');
+        }
+      });
+      modal?.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal?.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function showCharacter(index: number) {
+      if (index < 0) index = totalCharacters - 1;
+      if (index >= totalCharacters) index = 0;
+      currentIndex = index;
+
+      characterContents.forEach((el, idx) => {
+        if (idx === currentIndex) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    }
+
+    // Escuchadores de eventos para abrir botones de tarjetas
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = btn.getAttribute('data-open-modal');
+        if (targetId) openModal(targetId);
+      });
+    });
+
+    // Clic en la tarjeta completa
+    document.querySelectorAll('.character-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const targetId = card.getAttribute('data-character-id');
+        if (targetId) openModal(targetId);
+      });
+    });
+
+    btnClose?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+
+    btnPrev?.addEventListener('click', () => showCharacter(currentIndex - 1));
+    btnNext?.addEventListener('click', () => showCharacter(currentIndex + 1));
+
+    // Tecla Escape para cerrar
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (modal?.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') showCharacter(currentIndex - 1);
+        if (e.key === 'ArrowRight') showCharacter(currentIndex + 1);
+      }
+    });
+  });
+</script>
