@@ -148,6 +148,8 @@ const regions = [
                 playsinline
                 aria-hidden="true"
                 poster={`/images/posters/${region.id}.jpg`}
+                 width={1280}
+  height={720}
               >
                 <source src={region.videoBg} type="video/mp4" />
               </video>
@@ -261,6 +263,8 @@ const regions = [
                             muted
                             playsinline
                             aria-hidden="true"
+                            width={320}
+                            height={180}
                           >
                             <source src={otherRegion.thumbnail} type="video/mp4" />
                           </video>
