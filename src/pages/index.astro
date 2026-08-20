@@ -9,8 +9,10 @@ import WorldMap from "../components/WorldMap.astro";
 import { characters } from "../data/characters";
 import { Image } from "astro:assets";
 
-const arthur = characters.find((c) => c.id === "arthur-morgan") || characters[0];
-const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characters[2];
+const arthur =
+  characters.find((c) => c.id === "arthur-morgan") || characters[0];
+const dutch =
+  characters.find((c) => c.id === "dutch-van-der-linde") || characters[2];
 ---
 
 <Layout
@@ -42,16 +44,31 @@ const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characte
           <!-- Tarjeta Destacada 1: Arthur Morgan -->
           <div class="showcase-card showcase-left" data-open-modal={arthur.id}>
             <div class="showcase-visual">
-              <Image src={arthur.bgImage} alt="Fondo Arthur" class="showcase-bg" width={700} />
-              <Image src={arthur.image} alt="Arthur Morgan" class="showcase-render" width={550} />
+              <Image
+                src={arthur.bgImage}
+                alt="Fondo Arthur"
+                class="showcase-bg"
+                width={700}
+              />
+              <Image
+                src={arthur.image}
+                alt="Arthur Morgan"
+                class="showcase-render"
+                width={550}
+              />
             </div>
             <div class="showcase-content">
               <span class="showcase-badge font-rdr">EJECUTOR PRINCIPAL</span>
-              <h3 class="showcase-quote font-rdr">"El honor es lo único que nos queda."</h3>
+              <h3 class="showcase-quote font-rdr">
+                "El honor es lo único que nos queda."
+              </h3>
               <p class="showcase-text">
-                Arthur Morgan es la mano derecha de Dutch y el corazón operativo de la banda. Guiado por su propio código moral en una era implacable donde el salvaje oeste agoniza.
+                Arthur Morgan es la mano derecha de Dutch y el corazón operativo
+                de la banda. Guiado por su propio código moral en una era
+                implacable donde el salvaje oeste agoniza.
               </p>
-              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button>
+              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button
+              >
             </div>
           </div>
 
@@ -59,23 +76,43 @@ const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characte
           <div class="showcase-card showcase-right" data-open-modal={dutch.id}>
             <div class="showcase-content">
               <span class="showcase-badge font-rdr">LÍDER VISIONARIO</span>
-              <h3 class="showcase-quote font-rdr">"Tengo un plan... solo necesitamos más tiempo."</h3>
+              <h3 class="showcase-quote font-rdr">
+                "Tengo un plan... solo necesitamos más tiempo."
+              </h3>
               <p class="showcase-text">
-                El carismático e idealista líder de los forajidos. Sueña con un refugio libre de las garras del progreso salvaje y luchará hasta el final por defender a su familia elegida.
+                El carismático e idealista líder de los forajidos. Sueña con un
+                refugio libre de las garras del progreso salvaje y luchará hasta
+                el final por defender a su familia elegida.
               </p>
-              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button>
+              <button class="showcase-btn font-rdr">VER FICHA COMPLETA ➔</button
+              >
             </div>
             <div class="showcase-visual">
-              <Image src={dutch.bgImage} alt="Fondo Dutch" class="showcase-bg" width={700} />
-              <Image src={dutch.image} alt="Dutch van der Linde" class="showcase-render" width={550} />
+              <Image
+                src={dutch.bgImage}
+                alt="Fondo Dutch"
+                class="showcase-bg"
+                width={700}
+              />
+              <Image
+                src={dutch.image}
+                alt="Dutch van der Linde"
+                class="showcase-render"
+                width={550}
+              />
             </div>
           </div>
         </div>
 
         <!-- Encabezado de Grid Completo -->
         <div class="grid-section-header">
-          <h3 class="grid-subtitle font-rdr">TODOS LOS INTEGRANTES DE LA BANDA</h3>
-          <p class="grid-subtext">Explora la lista completa de los 20 miembros de la banda de Van der Linde.</p>
+          <h3 class="grid-subtitle font-rdr">
+            TODOS LOS INTEGRANTES DE LA BANDA
+          </h3>
+          <p class="grid-subtext">
+            Explora la lista completa de los 20 miembros de la banda de Van der
+            Linde.
+          </p>
         </div>
 
         <!-- Grid de Tarjetas de los 20 Personajes -->
@@ -107,9 +144,9 @@ const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characte
         <span class="footer-logo-text font-rdr">ROCKSTAR GAMES</span>
       </div>
       <p class="footer-copyright">
-        © Rockstar Games, Inc. Red Dead Redemption II, marcas comerciales y
-        logotipos son propiedad de Take-Two Interactive. Proyecto fan-made
-        interactivo.
+        Este es un proyecto tributo realizado por un fan sin fines de lucro. Red
+        Dead Redemption II, sus logos, imágenes y marcas registradas son
+        propiedad exclusiva de Rockstar Games y Take-Two Interactive.
       </p>
     </div>
   </footer>
@@ -220,13 +257,18 @@ const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characte
     overflow: hidden;
     cursor: pointer;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
   }
 
   .showcase-card:hover {
     transform: translateY(-6px);
     border-color: var(--rdr-red);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(204, 0, 0, 0.3);
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.9),
+      0 0 30px rgba(204, 0, 0, 0.3);
   }
 
   .showcase-visual {
@@ -276,7 +318,11 @@ const dutch = characters.find((c) => c.id === "dutch-van-der-linde") || characte
     justify-content: center;
     align-items: flex-start;
     gap: 1rem;
-    background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
+    background: linear-gradient(
+      135deg,
+      rgba(20, 20, 20, 0.95) 0%,
+      rgba(10, 10, 10, 0.98) 100%
+    );
   }
 
   .showcase-badge {
