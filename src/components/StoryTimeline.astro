@@ -1,60 +1,79 @@
 ---
-// Actos de la historia de RDR2
+import { Image } from 'astro:assets';
+import colterImg from '../assets/Imagenes/Lugares/bioma-de-la-nieve.png';
+import horseshoeImg from '../assets/Imagenes/Lugares/Horseshoe_Overlook_View.png';
+import shadyBelleImg from '../assets/Imagenes/Lugares/ShadyBelleProperty.png';
+import guarmaImg from '../assets/Imagenes/Lugares/Guarma.png';
+import beaverHollowImg from '../assets/Imagenes/Lugares/Beaver-Hollow-Mufree.png';
+import beechersHopeImg from '../assets/Imagenes/Lugares/Beechers_hope_after_1907.png';
+// Map thumbnails
+import colterMap from '../assets/Imagenes/Lugares/Mapadelanieve.png';
+import horseshoeMap from '../assets/Imagenes/Lugares/HorseshoeOverlookMap.png';
+import shadyBelleMap from '../assets/Imagenes/Lugares/ShadybelleMap.png';
+import guarmaMap from '../assets/Imagenes/Lugares/PartialGuarmaMap.png';
+import beaverHollowMap from '../assets/Imagenes/Lugares/BeaverHollowMap.png';
+import beechersHopeMap from '../assets/Imagenes/Lugares/Beechershopelocation.png';
+
+// Actos de la historia de RDR2 con imágenes de lugares locales
 const storyActs = [
   {
     id: 'act-0',
     number: 'PRÓLOGO',
+    actIndex: '01',
     title: 'Colter, 1899',
     subtitle: 'El Comienzo del Fin',
     quote: '"Somos más fantasmas que hombres ahora."',
     quoteAuthor: '— Arthur Morgan',
     narrative: 'Tras un atraco fallido en Blackwater, la banda de Van der Linde huye con todo el ejército federal pisándoles los talones. En plena tormenta de nieve en las montañas de Ambarino, el grupo lucha por sobrevivir.',
-    themeColor: '#4a7fa5',
+    themeColor: '#5a92ba',
     year: '1899',
     season: 'Invierno',
-    icon: '❄️',
-    relatedBiome: 'Ambarino',
-    relatedBiomeImage: '/videos/ambarino-bg.mp4',
-    relatedBiomeIcon: '❄️',
-    relatedBiomeName: 'Ambarino - Las Cumbres Nevadas'
+    locationTitle: 'COLTER & MONTES GRIZZLIES',
+    locationRegion: 'AMBARINO',
+    locationDesc: 'Campamento en la tormenta helada de Colter',
+    locationImage: colterImg,
+    mapImage: colterMap,
   },
   {
     id: 'act-1',
     number: 'CAPÍTULO I — II',
+    actIndex: '02',
     title: 'Horseshoe Overlook',
     subtitle: 'La Última Banda',
     quote: '"Podemos hacer una última gran jugada y retirarnos."',
     quoteAuthor: '— Dutch van der Linde',
     narrative: 'La banda se establece en los verdes valles de New Hanover. Dutch insiste en un último golpe maestro que les permita reunir suficiente dinero para escapar. Arthur ejecuta sus órdenes sin cuestionarlas... por ahora.',
-    themeColor: '#8b6914',
+    themeColor: '#c29738',
     year: '1899',
     season: 'Primavera',
-    icon: '🌾',
-    relatedBiome: 'New Hanover',
-    relatedBiomeImage: '/videos/new-hanover-bg.mp4',
-    relatedBiomeIcon: '🌾',
-    relatedBiomeName: 'New Hanover - El Corazón de la Frontera'
+    locationTitle: 'HORSESHOE OVERLOOK & VALENTINE',
+    locationRegion: 'NEW HANOVER',
+    locationDesc: 'Primer campamento en el valle de Heartlands',
+    locationImage: horseshoeImg,
+    mapImage: horseshoeMap,
   },
   {
     id: 'act-2',
     number: 'CAPÍTULO III — IV',
+    actIndex: '03',
     title: 'Clemens Point — Shady Belle',
     subtitle: 'La Espiral Descendente',
     quote: '"Hay que tener fe, Arthur. Siempre hay un plan."',
     quoteAuthor: '— Dutch van der Linde',
-    narrative: 'Los planes de Dutch se vuelven cada vez más erráticos y caóticos. La banda se fractura por dentro. Lenny cae. La traición de Micah comienza a tomar forma. El sueño de Dutch empieza a deshacerse.',
-    themeColor: '#8b3a14',
+    narrative: 'Los planes de Dutch se vuelven cada vez más erráticos y caóticos. La banda se fractura por dentro. Lenny cae. La traición de Micah comienza a tomar forma. El sueño de Dutch empieza a deshacerse en los pantanos sureños.',
+    themeColor: '#a84c20',
     year: '1899',
     season: 'Verano',
-    icon: '🔥',
-    relatedBiome: 'Lemoyne',
-    relatedBiomeImage: '/videos/lemoyne-bg.mp4',
-    relatedBiomeIcon: '🌿',
-    relatedBiomeName: 'Lemoyne - El Sur Salvaje'
+    locationTitle: 'MANSIÓN DE SHADY BELLE',
+    locationRegion: 'LEMOYNE',
+    locationDesc: 'Mansión histórica en los bayous cerca de Saint Denis',
+    locationImage: shadyBelleImg,
+    mapImage: shadyBelleMap,
   },
   {
     id: 'act-3',
     number: 'CAPÍTULO V',
+    actIndex: '04',
     title: 'Guarma',
     subtitle: 'Tierra Extraña, Sangre Familiar',
     quote: '"Siempre escogemos el camino equivocado, Dutch."',
@@ -63,164 +82,240 @@ const storyActs = [
     themeColor: '#2d6e3a',
     year: '1899',
     season: 'Verano',
-    icon: '🌊',
-    relatedBiome: 'West Elizabeth',
-    relatedBiomeImage: '/videos/west-elizabeth-bg.mp4',
-    relatedBiomeIcon: '🌲',
-    relatedBiomeName: 'West Elizabeth - La Tierra de la Expansión'
+    locationTitle: 'ISLA DE GUARMA & AGUASDULCES',
+    locationRegion: 'CARIBE',
+    locationDesc: 'Bahía tropical y fortaleza colonial',
+    locationImage: guarmaImg,
+    mapImage: guarmaMap,
   },
   {
     id: 'act-4',
     number: 'CAPÍTULO VI',
+    actIndex: '05',
     title: 'Beaver Hollow',
     subtitle: 'La Redención de Arthur Morgan',
     quote: '"Soy un hombre malo y nunca seré otra cosa. Pero también haré lo que pueda."',
     quoteAuthor: '— Arthur Morgan',
-    narrative: 'Arthur ha sido diagnosticado con tuberculosis. Mientras los agentes Pinkerton cierran el cerco, la banda se disuelve en traición, paranoia y desesperación. Arthur debe elegir: salvar su alma o salvar a Dutch.',
+    narrative: 'Arthur ha sido diagnosticado con tuberculosis. Mientras los agentes Pinkerton cierran el cerco, la banda se disuelve en traición, paranoia y desesperación. Arthur debe elegir: salvar su alma o salvar a la banda.',
     themeColor: '#cc0000',
     year: '1899',
     season: 'Otoño',
-    icon: '🌅',
-    relatedBiome: 'New Hanover',
-    relatedBiomeImage: '/videos/new-hanover-bg.mp4',
-    relatedBiomeIcon: '🌾',
-    relatedBiomeName: 'New Hanover - El Corazón de la Frontera'
+    locationTitle: 'CUEVA DE BEAVER HOLLOW',
+    locationRegion: 'ROANOKE RIDGE',
+    locationDesc: 'Último refugio subterráneo de los forajidos',
+    locationImage: beaverHollowImg,
+    mapImage: beaverHollowMap,
   },
   {
-    id: 'epilogue',
+    id: 'act-5',
     number: 'EPÍLOGO',
+    actIndex: '06',
     title: 'Beecher\'s Hope, 1907',
     subtitle: 'El Precio de la Redención',
     quote: '"No construiste esto para nada, John. Todo tiene un precio."',
     quoteAuthor: '— Uncle',
-    narrative: 'Ocho años después, John Marston intenta una vida honesta como granjero. Pero el pasado nunca muere. La historia de Red Dead Redemption comienza a tomar forma, y el ciclo de violencia se prepara para cerrarse.',
-    themeColor: '#c45c14',
+    narrative: 'Ocho años después, John Marston intenta construir una vida honesta como granjero. Pero el pasado nunca muere. La leyenda de Red Dead Redemption se prepara para cerrar su ciclo.',
+    themeColor: '#d66a20',
     year: '1907',
     season: 'Nueva Era',
-    icon: '🌄',
-    relatedBiome: 'New Austin',
-    relatedBiomeImage: '/videos/new-austin-bg.mp4',
-    relatedBiomeIcon: '🏜️',
-    relatedBiomeName: 'New Austin - El Desierto de la Redención'
+    locationTitle: 'RANCHO DE BEECHER\'S HOPE',
+    locationRegion: 'WEST ELIZABETH',
+    locationDesc: 'El rancho construido por John Marston',
+    locationImage: beechersHopeImg,
+    mapImage: beechersHopeMap,
   }
 ];
 ---
 
 <section class="story-section" id="historia">
   <div class="story-container">
-    <!-- Encabezado -->
+    <!-- Encabezado de Sección -->
     <header class="story-header">
-      <div class="story-badge font-rdr">NARRATIVA · 6 CAPÍTULOS</div>
+      <div class="story-badge font-rdr">NARRATIVA · 1899 — 1907</div>
       <h2 class="story-title font-rdr">LA HISTORIA DE ARTHUR MORGAN</h2>
       <p class="story-subtitle">
-        Una épica del ocaso de los forajidos. Un hombre que buscó la redención demasiado tarde, y la encontró de todas formas.
+        Una épica del ocaso de los forajidos. Explora cada capítulo de la travesía junto a los campamentos y ubicaciones emblemáticas del viaje.
       </p>
     </header>
 
-    <!-- Timeline Vertical de Scroll Storytelling -->
+    <!-- Timeline Vertical Estilo GTA VI / Rockstar Games -->
     <div class="story-timeline" id="storyTimeline">
       <div class="timeline-line"></div>
 
-      {storyActs.map((act, i) => (
-        <div 
-          class={`story-act ${i % 2 === 0 ? 'act-left' : 'act-right'}`}
-          data-act-id={act.id}
-          style={`--act-color: ${act.themeColor}`}
-        >
-          <!-- Nodo en la línea de tiempo -->
-          <div class="timeline-node">
-            <span class="node-icon">{act.icon}</span>
-          </div>
-
-          <!-- Tarjeta del Acto -->
-          <div class="act-card">
-            <!-- Metadatos superiores -->
-            <div class="act-meta">
-              <span class="act-number font-rdr">{act.number}</span>
-              <span class="act-year font-rdr">{act.year} · {act.season}</span>
+      {storyActs.map((act, i) => {
+        const isLeft = i % 2 === 0;
+        return (
+          <div 
+            class={`story-act ${isLeft ? 'act-left' : 'act-right'}`}
+            data-act-id={act.id}
+            style={`--act-color: ${act.themeColor}`}
+          >
+            <!-- Nodo Central en la Línea de Tiempo -->
+            <div class="timeline-node">
+              <span class="node-num font-rdr">{act.actIndex}</span>
             </div>
 
-            <div class="act-card-inner">
-              <div class="act-header">
-                <h3 class="act-title font-rdr">{act.title}</h3>
-                <p class="act-subtitle">{act.subtitle}</p>
+            <!-- Tarjeta Narrativa del Capítulo -->
+            <div class="act-narrative-card">
+              <div class="act-meta">
+                <span class="act-number font-rdr">{act.number}</span>
+                <span class="act-year font-rdr">{act.year} · {act.season}</span>
               </div>
 
-              <div class="act-divider"></div>
+              <div class="act-card-inner">
+                <div class="act-header">
+                  <h3 class="act-title font-rdr">{act.title}</h3>
+                  <p class="act-subtitle font-rdr">{act.subtitle}</p>
+                </div>
 
-              <p class="act-narrative">{act.narrative}</p>
+                <div class="act-divider"></div>
 
-              <blockquote class="act-quote">
-                <p class="quote-text">"{act.quote}"</p>
-                <footer class="quote-footer font-rdr">{act.quoteAuthor}</footer>
-              </blockquote>
+                <p class="act-narrative">{act.narrative}</p>
 
-              {/* Imagen relacionada con el bioma */}
-              {act.relatedBiomeImage && (
-                <div class="related-biome-section">
-                  <div class="related-biome-header">
-                    <span class="related-biome-icon">{act.relatedBiomeIcon}</span>
-                    <span class="related-biome-label font-rdr">BIOMAS RELACIONADOS</span>
+                <blockquote class="act-quote">
+                  <p class="quote-text">"{act.quote}"</p>
+                  <footer class="quote-footer font-rdr">{act.quoteAuthor}</footer>
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- Tarjeta Visual del Lugar + Mapa (Estilo GTA VI con Expansión) -->
+            <div class="act-location-card">
+              <!-- Panel Superior: Imagen de la escena -->
+              <div class="location-media-container">
+                <Image
+                  src={act.locationImage}
+                  alt={act.locationTitle}
+                  class="location-image"
+                  width={640}
+                  height={360}
+                />
+                
+                <!-- Overlay Gradiente con Título -->
+                <div class="location-overlay">
+                  <div class="location-info">
+                    <span class="location-region font-rdr">{act.locationRegion}</span>
+                    <h4 class="location-name font-rdr">{act.locationTitle}</h4>
+                    <small class="location-desc">{act.locationDesc}</small>
                   </div>
-                  <div class="related-biome-card">
-                    <div class="biome-thumbnail">
-                      <video
-                        class="biome-video"
-                        autoplay
-                        loop
-                        muted
-                        playsinline
-                        aria-hidden="true"
-                      >
-                        <source src={act.relatedBiomeImage} type="video/mp4" />
-                      </video>
-                      <div class="biome-overlay">
-                        <span class="biome-icon">{act.relatedBiomeIcon}</span>
-                        <span class="biome-name">{act.relatedBiomeName}</span>
-                      </div>
+                </div>
+
+                <!-- Botón de Expansión Estilo GTA VI (⤢) -->
+                <button
+                  class="gta-expand-btn story-expand-trigger"
+                  data-img-src={act.locationImage.src}
+                  data-img-title={act.locationTitle}
+                  data-img-region={act.locationRegion}
+                  data-img-desc={act.locationDesc}
+                  type="button"
+                  aria-label={`Ampliar imagen de ${act.locationTitle}`}
+                  title="Expandir imagen en pantalla completa"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Panel Inferior: Mini Mapa de Ubicación -->
+              {act.mapImage && (
+                <div class="location-map-panel">
+                  <div class="map-label-bar">
+                    <span class="map-pin-icon">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                      </svg>
+                    </span>
+                    <span class="map-label font-rdr">UBICACIÓN EN EL MAPA</span>
+                    <button
+                      class="map-expand-btn story-expand-trigger"
+                      data-img-src={act.mapImage.src}
+                      data-img-title={`Mapa — ${act.locationTitle}`}
+                      data-img-region={act.locationRegion}
+                      data-img-desc="Mapa de ubicación del territorio"
+                      type="button"
+                      aria-label={`Ampliar mapa de ${act.locationTitle}`}
+                      title="Ampliar mapa"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <polyline points="9 21 3 21 3 15"></polyline>
+                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="map-image-wrapper">
+                    <Image
+                      src={act.mapImage}
+                      alt={`Mapa de ${act.locationTitle}`}
+                      class="map-thumbnail"
+                      width={480}
+                      height={220}
+                    />
+                    <!-- Pin pulsante sobre el mapa -->
+                    <div class="map-pin-pulse">
+                      <div class="pin-dot"></div>
+                      <div class="pin-ring"></div>
                     </div>
                   </div>
                 </div>
               )}
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
 
-    <!-- Cierre épico de la sección -->
+    <!-- Cierre de la sección -->
     <div class="story-closing">
       <p class="closing-text font-rdr">
-        "Finis Coronat Opus"<br/>
-        <span class="closing-sub">El final corona la obra — 1899</span>
+        "FINIS CORONAT OPUS"<br/>
+        <span class="closing-sub">EL FINAL CORONA LA OBRA · 1899 — 1907</span>
       </p>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox de Imagen Completa (Estilo GTA VI / Rockstar Games) -->
+  <div class="image-lightbox-modal" id="storyImageModal" aria-hidden="true">
+    <div class="lightbox-backdrop" id="storyLightboxBackdrop"></div>
+    <div class="lightbox-content-wrapper">
+      <button class="lightbox-close-btn" id="closeStoryImageModal" aria-label="Cerrar imagen ampliada" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="lightbox-image-box">
+        <img id="lightboxMainImage" src="" alt="Vista ampliada" class="lightbox-image" />
+        
+        <div class="lightbox-caption">
+          <div class="lightbox-meta">
+            <span class="lightbox-region font-rdr" id="lightboxRegion">AMBARINO</span>
+            <h3 class="lightbox-title font-rdr" id="lightboxTitle">COLTER</h3>
+          </div>
+          <p class="lightbox-desc" id="lightboxDesc">Ubicación histórica de la banda</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .story-section {
-    padding: 8rem 2rem;
-    background: linear-gradient(to bottom, #0a0a0a 0%, #050505 100%);
+    padding: 6rem 1.5rem;
+    background: #080808;
+    background: radial-gradient(circle at 50% 20%, #141414 0%, #080808 60%, #040404 100%);
     position: relative;
     overflow: hidden;
   }
 
-  /* Fondo sutil con textura de partículas */
-  .story-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse at 20% 50%, rgba(204,0,0,0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 50%, rgba(139,105,20,0.04) 0%, transparent 50%);
-    pointer-events: none;
-  }
-
   .story-container {
-    max-width: 1100px;
+    max-width: 1280px;
     margin: 0 auto;
     position: relative;
   }
@@ -231,333 +326,597 @@ const storyActs = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.8rem;
-    margin-bottom: 5rem;
+    gap: 0.6rem;
+    margin-bottom: 4.5rem;
   }
 
   .story-badge {
-    color: var(--rdr-red);
-    font-size: 0.9rem;
+    color: #cc0000;
+    font-size: 0.85rem;
     letter-spacing: 3px;
-    border: 1px solid var(--rdr-red);
-    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(204, 0, 0, 0.5);
+    padding: 0.3rem 0.9rem;
     border-radius: 2px;
-    background: rgba(204, 0, 0, 0.08);
+    background: rgba(204, 0, 0, 0.1);
     display: inline-block;
   }
 
   .story-title {
-    font-size: 2.8rem;
+    font-size: 2.6rem;
     color: #ffffff;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
+    line-height: 1.1;
+    margin: 0;
   }
 
   .story-subtitle {
-    font-size: 1.1rem;
-    color: #aaaaaa;
-    max-width: 580px;
-    line-height: 1.7;
-    font-weight: 300;
+    font-size: 0.95rem;
+    color: #a0a0a0;
+    max-width: 620px;
+    line-height: 1.6;
+    margin: 0;
   }
 
-  /* ── Timeline ───────────────────────────────────────────────── */
+  /* ── Timeline Vertical (2 Columnas Completas: Narrativa + Imagen) ── */
   .story-timeline {
     position: relative;
-    padding: 2rem 0;
+    padding: 1.5rem 0;
   }
 
-  /* La línea central vertical */
   .timeline-line {
     position: absolute;
     left: 50%;
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(204,0,0,0.6) 10%, rgba(204,0,0,0.3) 90%, transparent);
+    background: linear-gradient(to bottom, transparent, rgba(204, 0, 0, 0.6) 8%, rgba(204, 0, 0, 0.3) 92%, transparent);
     transform: translateX(-50%);
+    z-index: 1;
   }
 
-  /* ── Cada Acto de la Historia ───────────────────────────────── */
+  /* ── Fila de Cada Acto ───────────────────────────────────────── */
   .story-act {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 60px 1fr;
-    align-items: start;
-    margin-bottom: 5rem;
-    opacity: 0;           /* Se revelará con GSAP al hacer scroll */
-    transform: translateY(40px);
+    align-items: center;
+    gap: 1.8rem;
+    margin-bottom: 4.5rem;
+    z-index: 2;
   }
 
-  /* Acto alineado a la izquierda */
+  /* Acto Izquierda: Narrativa a la Izquierda, Imagen a la Derecha */
   .act-left {
-    grid-template-areas: "card node empty";
+    grid-template-areas: "narrative node location";
   }
+  .act-left .act-narrative-card { grid-area: narrative; }
+  .act-left .timeline-node { grid-area: node; }
+  .act-left .act-location-card { grid-area: location; }
 
-  .act-left .act-card {
-    grid-area: card;
-    margin-right: 2rem;
-  }
-
-  .act-left .timeline-node {
-    grid-area: node;
-  }
-
-  /* Acto alineado a la derecha */
+  /* Acto Derecha: Imagen a la Izquierda, Narrativa a la Derecha */
   .act-right {
-    grid-template-areas: "empty node card";
+    grid-template-areas: "location node narrative";
   }
+  .act-right .act-narrative-card { grid-area: narrative; }
+  .act-right .timeline-node { grid-area: node; }
+  .act-right .act-location-card { grid-area: location; }
 
-  .act-right .act-card {
-    grid-area: card;
-    margin-left: 2rem;
-  }
-
-  .act-right .timeline-node {
-    grid-area: node;
-  }
-
-  /* Nodo del Timeline */
+  /* ── Nodo Central del Timeline ───────────────────────────────── */
   .timeline-node {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: #111111;
     border: 2px solid var(--act-color);
-    box-shadow: 0 0 20px var(--act-color), 0 0 40px rgba(0,0,0,0.8);
+    box-shadow: 0 0 16px var(--act-color), 0 0 35px rgba(0,0,0,0.9);
     position: relative;
-    z-index: 2;
-    transition: box-shadow 0.4s ease;
-    align-self: center;
+    z-index: 5;
+    justify-self: center;
   }
 
-  .node-icon {
-    font-size: 1.4rem;
-    line-height: 1;
+  .node-num {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: bold;
+    letter-spacing: 1px;
   }
 
-  /* Tarjeta del Acto */
-  .act-card {
-    background: rgba(15, 15, 15, 0.98);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  /* ── Tarjeta Narrativa ───────────────────────────────────────── */
+  .act-narrative-card {
+    background: rgba(18, 18, 18, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-top: 3px solid var(--act-color);
-    border-radius: 2px;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0, 0, 0, 0.5);
-    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .act-card:hover {
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(var(--act-color), 0.15);
-    transform: translateY(-6px);
-    border-color: rgba(255, 255, 255, 0.1);
+  .act-narrative-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(var(--act-color), 0.15);
+    border-color: rgba(255, 255, 255, 0.15);
   }
 
   .act-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.8rem 1.5rem;
-    background: rgba(0,0,0,0.4);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0.65rem 1.4rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .act-number {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--act-color);
     letter-spacing: 2px;
   }
 
   .act-year {
-    font-size: 0.75rem;
-    color: #666666;
+    font-size: 0.7rem;
+    color: #888888;
     letter-spacing: 1.5px;
   }
 
   .act-card-inner {
-    padding: 1.8rem;
+    padding: 1.5rem 1.6rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .act-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     color: #ffffff;
     letter-spacing: 1.5px;
-    line-height: 1.2;
+    line-height: 1.15;
+    margin: 0;
   }
 
   .act-subtitle {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     color: var(--act-color);
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0;
   }
 
   .act-divider {
     height: 1px;
     background: linear-gradient(to right, var(--act-color), transparent);
-    opacity: 0.6;
+    opacity: 0.5;
   }
 
   .act-narrative {
-    font-size: 0.98rem;
-    color: #cccccc;
-    line-height: 1.75;
-    font-weight: 300;
-  }
-
-  .act-quote {
-    background: rgba(0,0,0,0.4);
-    border-left: 3px solid var(--act-color);
-    padding: 1rem 1.2rem;
-    border-radius: 0 3px 3px 0;
+    font-size: 0.88rem;
+    color: #c4c4c4;
+    line-height: 1.6;
     margin: 0;
   }
 
+  .act-quote {
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 3px solid var(--act-color);
+    padding: 0.8rem 1rem;
+    border-radius: 0 3px 3px 0;
+    margin: 0.2rem 0 0;
+  }
+
   .quote-text {
-    font-size: 1rem;
-    color: #eeeeee;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    color: #e5e5e5;
+    line-height: 1.5;
     font-style: italic;
+    margin: 0;
   }
 
   .quote-footer {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--act-color);
     letter-spacing: 1.5px;
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
     display: block;
   }
 
-  /* ── Biomas Relacionados ─────────────────────────────────────── */
-  .related-biome-section {
-    margin-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 1.2rem;
-  }
-
-  .related-biome-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .related-biome-icon {
-    font-size: 1.1rem;
-  }
-
-  .related-biome-label {
-    font-size: 0.8rem;
-    color: #aaaaaa;
-    letter-spacing: 1.5px;
-  }
-
-  .related-biome-card {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  /* ── Tarjeta Visual de Lugar / Mapa (GTA VI Style) ──────────── */
+  .act-location-card {
     border-radius: 4px;
     overflow: hidden;
-    cursor: pointer;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    background: #000000;
   }
 
-  .related-biome-card:hover {
+  .act-location-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
     border-color: var(--act-color);
-    background: rgba(0, 0, 0, 0.65);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px var(--act-color);
   }
 
-  .biome-thumbnail {
+  .location-media-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #000;
   }
 
-  .biome-video {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .location-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.6;
-    filter: brightness(0.7);
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
   }
 
-  .biome-overlay {
+  .act-location-card:hover .location-image {
+    transform: scale(1.04);
+    filter: brightness(1.05);
+  }
+
+  .location-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 45%, transparent 100%);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+    justify-content: flex-end;
+    padding: 1.2rem 1.4rem;
+    pointer-events: none;
     z-index: 2;
   }
 
-  .biome-icon {
-    font-size: 1.8rem;
-    margin-bottom: 0.3rem;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  .location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
   }
 
-  .biome-name {
-    font-size: 0.85rem;
-    color: #ffffff;
-    letter-spacing: 1px;
+  .location-region {
+    font-size: 0.7rem;
+    color: var(--act-color, #ff3b30);
+    letter-spacing: 2px;
+    text-transform: uppercase;
     font-weight: bold;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
   }
 
-  /* ── Cierre ─────────────────────────────────────────────────── */
+  .location-name {
+    font-size: 1.15rem;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+
+  .location-desc {
+    font-size: 0.78rem;
+    color: #bbbbbb;
+    line-height: 1.3;
+  }
+
+  /* ── Botón de Expansión GTA VI (⤢) ───────────────────────────── */
+  .gta-expand-btn {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(30, 25, 45, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  }
+
+  .gta-expand-btn:hover {
+    background: #cc0000;
+    border-color: #ff4444;
+    color: #ffffff;
+    transform: scale(1.12);
+    box-shadow: 0 0 18px rgba(204, 0, 0, 0.7);
+  }
+
+  /* ── Panel de Mini Mapa (debajo de la imagen) ────────────────── */
+  .location-map-panel {
+    background: #0d0d0d;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .map-label-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .map-pin-icon {
+    color: var(--act-color, #cc0000);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .map-label {
+    font-size: 0.68rem;
+    color: #888888;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    flex: 1;
+  }
+
+  .map-expand-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #aaaaaa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .map-expand-btn:hover {
+    background: var(--act-color);
+    border-color: transparent;
+    color: #ffffff;
+    transform: scale(1.1);
+  }
+
+  .map-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    background: #1a1510;
+  }
+
+  .map-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    filter: sepia(0.3) brightness(0.9) contrast(1.05);
+  }
+
+  .act-location-card:hover .map-thumbnail {
+    transform: scale(1.03);
+  }
+
+  /* Pin de localización pulsante centrado en el mapa */
+  .map-pin-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .pin-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--act-color, #cc0000);
+    box-shadow: 0 0 8px var(--act-color, #cc0000);
+    position: relative;
+    z-index: 2;
+  }
+
+  .pin-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--act-color, #cc0000);
+    animation: pingRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  @keyframes pingRing {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(3.5);
+      opacity: 0;
+    }
+  }
+
+  /* ── Modal Lightbox de Imagen Completa (GTA VI Style) ───────── */
+  .image-lightbox-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .image-lightbox-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .lightbox-content-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: lightboxZoom 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes lightboxZoom {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .lightbox-close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(35, 30, 50, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 10;
+  }
+
+  .lightbox-close-btn:hover {
+    background: #cc0000;
+    border-color: #ff3333;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.7);
+  }
+
+  .lightbox-image-box {
+    position: relative;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(0, 0, 0, 0.7);
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lightbox-image {
+    width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    background: #000000;
+    display: block;
+  }
+
+  .lightbox-caption {
+    padding: 1rem 1.6rem;
+    background: #141414;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lightbox-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .lightbox-region {
+    font-size: 0.7rem;
+    color: #cc0000;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .lightbox-title {
+    font-size: 1.3rem;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin: 0;
+  }
+
+  .lightbox-desc {
+    font-size: 0.85rem;
+    color: #999999;
+    margin: 0;
+  }
+
+  /* ── Cierre de la Sección ───────────────────────────────────── */
   .story-closing {
     text-align: center;
     padding: 3rem 0 1rem;
-    border-top: 1px solid rgba(204,0,0,0.2);
+    border-top: 1px solid rgba(204, 0, 0, 0.2);
     margin-top: 2rem;
   }
 
   .closing-text {
-    font-size: 1.8rem;
-    color: rgba(204, 0, 0, 0.6);
+    font-size: 1.6rem;
+    color: rgba(204, 0, 0, 0.7);
     letter-spacing: 3px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .closing-sub {
-    font-size: 0.85rem;
-    color: #555555;
+    font-size: 0.8rem;
+    color: #666666;
     letter-spacing: 2px;
   }
 
-  /* ── Responsive ─────────────────────────────────────────────── */
-  @media (max-width: 900px) {
+  /* ── Adaptaciones Responsivas ───────────────────────────────── */
+  @media (max-width: 960px) {
     .story-act {
       grid-template-columns: 1fr;
-      grid-template-areas: "node" "card" !important;
-      text-align: left;
-    }
-
-    .act-left .act-card,
-    .act-right .act-card {
-      margin: 0;
-      margin-top: 1rem;
+      grid-template-areas: "node" "narrative" "location" !important;
+      gap: 1.4rem;
     }
 
     .timeline-line {
+      left: 26px;
       display: none;
     }
 
@@ -568,5 +927,78 @@ const storyActs = [
     .story-title {
       font-size: 2rem;
     }
+
+    .lightbox-caption {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .story-section {
+      padding: 4rem 1rem;
+    }
+
+    .story-title {
+      font-size: 1.7rem;
+    }
+
+    .lightbox-close-btn {
+      top: -45px;
+      right: 0;
+    }
   }
 </style>
+
+<!-- Script interactivo del Lightbox de Expansión GTA VI -->
+<script>
+  const imageModal = document.getElementById('storyImageModal');
+  const modalBackdrop = document.getElementById('storyLightboxBackdrop');
+  const closeBtn = document.getElementById('closeStoryImageModal');
+  const mainImage = document.getElementById('lightboxMainImage') as HTMLImageElement | null;
+  const modalTitle = document.getElementById('lightboxTitle');
+  const modalRegion = document.getElementById('lightboxRegion');
+  const modalDesc = document.getElementById('lightboxDesc');
+
+  const triggers = document.querySelectorAll('.story-expand-trigger');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const src = trigger.getAttribute('data-img-src');
+      const title = trigger.getAttribute('data-img-title');
+      const region = trigger.getAttribute('data-img-region');
+      const desc = trigger.getAttribute('data-img-desc');
+
+      if (imageModal && mainImage && src) {
+        mainImage.src = src;
+        if (modalTitle && title) modalTitle.textContent = title;
+        if (modalRegion && region) modalRegion.textContent = region;
+        if (modalDesc && desc) modalDesc.textContent = desc;
+
+        imageModal.classList.add('open');
+        imageModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  function closeLightbox() {
+    if (imageModal) {
+      imageModal.classList.remove('open');
+      imageModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  modalBackdrop?.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && imageModal?.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+</script>
+

@@ -136,21 +136,57 @@ const dutch =
   <!-- Modal Interactivo de Ficha de Personaje -->
   <CharacterDetail characters={characters} />
 
-  <!-- Pie de Página / Footer Oficial -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <span class="footer-star">★</span>
-        <span class="footer-logo-text font-rdr">ROCKSTAR GAMES</span>
+  <!-- Cierre Épico Estilo Rockstar / GTA VI -->
+  <section class="epic-outro" id="epilogo-final" aria-label="Cierre épico de Red Dead Redemption II">
+    <!-- Fondo cinemático: Arthur Morgan -->
+    <div class="outro-bg-layer">
+      <Image
+        src={arthur.image}
+        alt="Arthur Morgan — Red Dead Redemption II"
+        class="outro-arthur"
+        width={900}
+      />
+      <div class="outro-gradient-left"></div>
+      <div class="outro-gradient-bottom"></div>
+    </div>
+
+    <!-- Contenido de cierre -->
+    <div class="outro-content">
+      <div class="outro-badge font-rdr">RED DEAD REDEMPTION II · 1899</div>
+      <h2 class="outro-title font-rdr">
+        UN MUNDO QUE<br/>
+        SE DESVANECE
+      </h2>
+      <p class="outro-quote font-rdr">
+        "Hice lo que pude."
+      </p>
+      <p class="outro-sub">— Arthur Morgan</p>
+
+      <div class="outro-divider"></div>
+
+      <div class="outro-actions">
+        <a
+          href="https://www.rockstargames.com/reddeadredemption2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="outro-btn font-rdr"
+          aria-label="Visitar Rockstar Games"
+        >
+          ★ ROCKSTAR GAMES
+        </a>
       </div>
-      <p class="footer-copyright">
-        Este es un proyecto tributo realizado por un fan sin fines de lucro. Red
-        Dead Redemption II, sus logos, imágenes y marcas registradas son
-        propiedad exclusiva de Rockstar Games y Take-Two Interactive.
+    </div>
+
+    <!-- Barra inferior de copyright -->
+    <div class="outro-footer-bar">
+      <p class="outro-copyright">
+        Proyecto tributo sin fines de lucro. Red Dead Redemption II, sus logos e imágenes son propiedad exclusiva de
+        <strong>Rockstar Games</strong> y <strong>Take-Two Interactive</strong>.
       </p>
     </div>
-  </footer>
+  </section>
 </Layout>
+
 
 <style>
   /* Sección de Personajes */
@@ -488,40 +524,173 @@ const dutch =
     letter-spacing: 2px;
   }
 
-  /* Footer */
-  .footer {
-    background: #080808;
-    padding: 3rem 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    text-align: center;
-  }
-
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
+  /* ── Cierre Épico Estilo GTA VI / Rockstar Games ──────────── */
+  .epic-outro {
+    position: relative;
+    width: 100%;
+    min-height: 92vh;
+    background: #050505;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    overflow: hidden;
   }
 
-  .footer-brand {
+  /* Capa de fondo con Arthur Morgan */
+  .outro-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .outro-arthur {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: auto;
+    max-width: 70%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.6;
+    filter: brightness(0.75) contrast(1.1) saturate(0.85);
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 50%, transparent 100%);
+  }
+
+  /* Gradiente izquierdo oscuro (donde va el texto) */
+  .outro-gradient-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      #050505 0%,
+      #050505 38%,
+      rgba(5, 5, 5, 0.75) 55%,
+      transparent 75%
+    );
+    z-index: 1;
+  }
+
+  /* Gradiente inferior */
+  .outro-gradient-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 220px;
+    background: linear-gradient(to top, #050505 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  /* Contenido textual del cierre */
+  .outro-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    padding: 6rem 5rem 4rem;
     display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .outro-badge {
+    font-size: 0.8rem;
+    color: #cc0000;
+    letter-spacing: 3px;
+    border: 1px solid rgba(204, 0, 0, 0.5);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    background: rgba(204, 0, 0, 0.1);
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .outro-title {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    color: #ffffff;
+    letter-spacing: 2px;
+    line-height: 1.0;
+    margin: 0;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .outro-quote {
+    font-size: 1.35rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-style: italic;
+    letter-spacing: 1px;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .outro-sub {
+    font-size: 0.8rem;
+    color: #cc0000;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .outro-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, #cc0000, transparent);
+    margin: 0.5rem 0;
+  }
+
+  .outro-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .outro-btn {
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.2rem;
+    background: #cc0000;
     color: #ffffff;
-  }
-
-  .footer-star {
-    color: #ffd700;
-  }
-
-  .footer-copyright {
+    border: none;
+    padding: 0.85rem 2rem;
     font-size: 0.85rem;
-    color: #666666;
-    max-width: 600px;
-    line-height: 1.6;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 20px rgba(204, 0, 0, 0.4);
+  }
+
+  .outro-btn:hover {
+    background: #ff1a1a;
+    box-shadow: 0 0 35px rgba(204, 0, 0, 0.7);
+    transform: translateY(-2px);
+  }
+
+  /* Barra de copyright inferior */
+  .outro-footer-bar {
+    position: relative;
+    z-index: 3;
+    padding: 1.2rem 5rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin-top: auto;
+  }
+
+  .outro-copyright {
+    font-size: 0.78rem;
+    color: #555555;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 900px;
+  }
+
+  .outro-copyright strong {
+    color: #888888;
   }
 
   @media (max-width: 768px) {
@@ -534,6 +703,23 @@ const dutch =
     .characters-grid {
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.5rem;
+    }
+    .epic-outro {
+      min-height: 75vh;
+    }
+    .outro-content {
+      padding: 5rem 2rem 3rem;
+      max-width: 100%;
+    }
+    .outro-arthur {
+      max-width: 90%;
+      opacity: 0.35;
+    }
+    .outro-footer-bar {
+      padding: 1rem 2rem;
+    }
+    .outro-title {
+      font-size: 2.5rem;
     }
   }
 </style>
