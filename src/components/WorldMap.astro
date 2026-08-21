@@ -3,86 +3,86 @@
 const regions = [
   {
     id: 'ambarino',
+    number: '01',
     name: 'Ambarino',
     subtitle: 'Las Cumbres Nevadas',
-    tagline: 'DONDE EL FRÍO MATA ANTES QUE LAS BALAS',
-    description: 'La región montañosa más septentrional del juego. Un territorio gélido e inhóspito donde los osos grizzly, lobos y las tormentas de nieve son los únicos gobernantes. La banda inicia aquí su huida tras el desastre de Blackwater.',
-    atmosphere: 'Nieve perpetua · Pinos centenarios · Cumbres nevadas · Temperaturas letales',
-    keyLocations: ['Colter (campamento inicial)', 'Grizzlies West', 'Grizzlies East', 'Ambarino Oriental'],
+    tagline: 'Donde el frío mata antes que las balas',
+    description: 'La región montañosa más septentrional del mapa. Un territorio gélido e inhóspito donde los osos grizzly, lobos y ventiscas dominan las alturas. Escenario inicial de la huida de la banda de Van der Linde tras Blackwater.',
+    atmosphere: 'Nieve perpetua · Cumbres escarpadas · Temperaturas bajo cero',
+    keyLocations: ['Colter', 'Grizzlies West', 'Grizzlies East', 'Mount Hagen', 'Lake Isabella'],
     keyCharacters: ['Arthur Morgan', 'Dutch van der Linde', 'Hosea Matthews', 'John Marston'],
-    keyEvents: ['Huida de Blackwater (Prólogo)', 'Rescate de John Marston', 'Primera misión de la banda'],
-    themeColor: '#4a7fa5',
+    keyEvents: ['Huida de Blackwater (Prólogo)', 'Rescate de John Marston', 'Asalto al tren de Leviticus Cornwall'],
+    themeColor: '#5a92ba',
     bgGradient: 'linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 50%, #0a1520 100%)',
-    accentColor: 'rgba(74, 127, 165, 0.6)',
-    icon: '❄️',
+    accentColor: 'rgba(90, 146, 186, 0.6)',
     videoBg: '/videos/ambarino-bg.mp4',
     thumbnail: '/videos/ambarino-bg.mp4',
   },
   {
     id: 'new-hanover',
+    number: '02',
     name: 'New Hanover',
     subtitle: 'El Corazón de la Frontera',
-    tagline: 'TIERRAS SALVAJES SIN LEY NI ORDEN',
-    description: 'El territorio central del juego, hogar del campamento principal de la banda en Clemens Point. Praderas abiertas, ríos anchos y la ciudad de Valentine como punto neurálgico de actividad criminal y comercial.',
-    atmosphere: 'Praderas abiertas · Ríos caudalosos · Granjas · Valentine como epicentro',
-    keyLocations: ['Clemens Point (campamento)', 'Valentine', 'Río Flat Iron Lake', 'Heartlands'],
+    tagline: 'Tierras salvajes sin ley ni orden',
+    description: 'El corazón de la frontera estadounidense. Una vasta región de praderas onduladas, valles fluviales y bosques densos. Valentine actúa como el centro neurálgico ganadero y foco de continuos conflictos armados.',
+    atmosphere: 'Praderas abiertas · Ríos caudalosos · Granjas ganaderas · Valentine',
+    keyLocations: ['Valentine', 'The Heartlands', 'Emerald Ranch', 'Roanoke Ridge', 'Cumberland Forest'],
     keyCharacters: ['Arthur Morgan', 'Dutch van der Linde', 'Javier Escuella', 'Lenny Summers'],
-    keyEvents: ['Robo al banco de Valentine', 'Riña en la taberna', 'Operaciones principales de la banda'],
-    themeColor: '#8b6914',
+    keyEvents: ['Robo al banco de Valentine', 'Riña tumultuosa en la taberna', 'Emboscada en las colinas'],
+    themeColor: '#c29738',
     bgGradient: 'linear-gradient(135deg, #2a1f0a 0%, #1a1205 50%, #120d00 100%)',
-    accentColor: 'rgba(139, 105, 20, 0.6)',
-    icon: '🌾',
+    accentColor: 'rgba(194, 151, 56, 0.6)',
     videoBg: '/videos/new-hanover-bg.mp4',
     thumbnail: '/videos/new-hanover-bg.mp4',
   },
   {
     id: 'lemoyne',
+    number: '03',
     name: 'Lemoyne',
     subtitle: 'El Sur Salvaje y Corrupto',
-    tagline: 'EL CALOR DEL SUR ES SOLO LA PRIMERA AMENAZA',
-    description: 'Región del sureste, hogar de los infames Raiders de Lemoyne y la ciudad de Saint Denis — la metrópolis más grande del juego. Un contraste brutal entre la decadencia urbana del siglo XIX y la violencia rural.',
-    atmosphere: 'Pantanos brumosos · Calor húmedo · Saint Denis urbana · Milicianos rebeldes',
-    keyLocations: ['Saint Denis', 'Braithwaite Manor', 'Rhodes', 'Pantanos de Bayou Nwa'],
-    keyCharacters: ['Arthur Morgan', 'Charles Smith', 'Sadie Adler', 'Molly O\'Shea'],
-    keyEvents: ['Robo al tren de Lemoyne', 'Conflicto Gray vs Braithwaite', 'Misiones de Saint Denis'],
-    themeColor: '#8b3a14',
+    tagline: 'El calor del sur es solo la primera amenaza',
+    description: 'Tierra de pantanos traicioneros, antiguas plantaciones marcadas por la guerra civil y la metrópolis industrial de Saint Denis, donde la opulencia convive con el crimen organizado y los infames Saqueadores de Lemoyne.',
+    atmosphere: 'Bayous neblinosos · Caimanes · Mansiones aristocráticas · Humo industrial',
+    keyLocations: ['Saint Denis', 'Rhodes', 'Bayou Nwa', 'Braithwaite Manor', 'Caliga Hall'],
+    keyCharacters: ['Arthur Morgan', 'Sadie Adler', 'Charles Smith', 'Dutch van der Linde'],
+    keyEvents: ['Conflicto feudal Braithwaite vs Gray', 'Asalto a la mansión Braithwaite', 'Atraco al Banco de Saint Denis'],
+    themeColor: '#a84c20',
     bgGradient: 'linear-gradient(135deg, #1a0e0a 0%, #120800 50%, #0d0500 100%)',
-    accentColor: 'rgba(139, 58, 20, 0.6)',
-    icon: '🌿',
+    accentColor: 'rgba(168, 76, 32, 0.6)',
     videoBg: '/videos/lemoyne-bg.mp4',
     thumbnail: '/videos/lemoyne-bg.mp4',
   },
   {
     id: 'west-elizabeth',
+    number: '04',
     name: 'West Elizabeth',
-    subtitle: 'La Tierra de la Expansión',
-    tagline: 'LA CIVILIZACIÓN AVANZA. LOS FORAJIDOS RETROCEDEN.',
-    description: 'El territorio en transición entre lo salvaje y lo moderno. Blackwater, la ciudad más desarrollada del mapa, representa el avance imparable de la civilización que está condenando la era de los forajidos.',
-    atmosphere: 'Bosques densos · Blackwater moderna · Tall Trees · El progreso amenazante',
-    keyLocations: ['Blackwater', 'Thieves\' Landing', 'Tall Trees', 'Big Valley'],
-    keyCharacters: ['John Marston', 'Arthur Morgan', 'Bill Williamson', 'Micah Bell'],
-    keyEvents: ['Inicio del juego (Prólogo)', 'Desenlace del Acto V', 'Epílogo de John Marston'],
-    themeColor: '#2d6e3a',
+    subtitle: 'La Frontera en Transición',
+    tagline: 'La civilización avanza, los forajidos retroceden',
+    description: 'La encrucijada entre el salvaje oeste y la modernidad. Alberga los majestuosos bosques de Tall Trees, las colinas floridas de Big Valley y el floreciente puerto de Blackwater, símbolo del fin inevitable de la era de los pistoleros.',
+    atmosphere: 'Secuoyas gigantes · Montañas rocosas · Puerto moderno de Blackwater',
+    keyLocations: ['Blackwater', 'Strawberry', 'Tall Trees', 'Big Valley', 'Aurora Basin'],
+    keyCharacters: ['Arthur Morgan', 'John Marston', 'Micah Bell', 'Bill Williamson'],
+    keyEvents: ['El desastre de Blackwater', 'Fuga de la prisión de Strawberry', 'Duelo en las montañas de Shann'],
+    themeColor: '#3d8550',
     bgGradient: 'linear-gradient(135deg, #0a1a0d 0%, #050f07 50%, #030803 100%)',
-    accentColor: 'rgba(45, 110, 58, 0.6)',
-    icon: '🌲',
+    accentColor: 'rgba(61, 133, 80, 0.6)',
     videoBg: '/videos/west-elizabeth-bg.mp4',
     thumbnail: '/videos/west-elizabeth-bg.mp4',
   },
   {
     id: 'new-austin',
+    number: '05',
     name: 'New Austin',
     subtitle: 'El Desierto de la Redención',
-    tagline: 'EL ÚLTIMO REFUGIO DEL LEJANO OESTE',
-    description: 'El árido desierto del suroeste, desolado y abrasador. Armadillo y Tumbleweed son vestigios de lo que alguna vez fue el salvaje oeste. Escenario del epílogo de John Marston y de la saga original.',
-    atmosphere: 'Desierto árido · Cactus y polvo rojo · Armadillo · Cascabel y caos',
-    keyLocations: ['Armadillo', 'Tumbleweed', 'Río Bravo', 'Cholla Springs'],
-    keyCharacters: ['John Marston', 'Uncle', 'Abigail Roberts', 'Jack Marston'],
-    keyEvents: ['Epílogo Parte II (John Marston)', 'Regreso a la tierra de RDR1', 'El fin de una era'],
-    themeColor: '#c45c14',
+    tagline: 'El último bastión del viejo oeste indómito',
+    description: 'Un inmenso territorio desértico azotado por el sol, cañones profundos y tormentas de arena. Armadillo y Tumbleweed representan el espíritu solitario y violento de la frontera original en la cuenca del Río Bravo.',
+    atmosphere: 'Cañones rojizos · Cactus y polvo · Ciudades desoladas · Leyendas del desierto',
+    keyLocations: ['Armadillo', 'Tumbleweed', 'Río Bravo', 'Cholla Springs', 'Gaptooth Ridge'],
+    keyCharacters: ['John Marston', 'Uncle', 'Sadie Adler', 'Landon Ricketts'],
+    keyEvents: ['Epílogo de John Marston', 'Caza de forajidos en el desierto', 'La leyenda de Tumbleweed'],
+    themeColor: '#d66a20',
     bgGradient: 'linear-gradient(135deg, #1f0e00 0%, #150900 50%, #0d0500 100%)',
-    accentColor: 'rgba(196, 92, 20, 0.6)',
-    icon: '🏜️',
+    accentColor: 'rgba(214, 106, 32, 0.6)',
     videoBg: '/videos/new-austin-bg.mp4',
     thumbnail: '/videos/new-austin-bg.mp4',
   }
@@ -91,54 +91,48 @@ const regions = [
 
 <section class="worldmap-section" id="mundo">
   <div class="worldmap-container">
-    <!-- Encabezado de Sección -->
+    <!-- Encabezado de Sección Estilo Rockstar -->
     <header class="worldmap-header">
-      <div class="worldmap-badge font-rdr">EXPLORACIÓN DEL MAPA</div>
+      <div class="worldmap-badge font-rdr">MAPA REGIONAL</div>
       <h2 class="worldmap-title font-rdr">EL GRAN OESTE AMERICANO</h2>
       <p class="worldmap-subtitle">
-        Cinco regiones únicas que conforman uno de los mundos abiertos más vivos y detallados de la historia del videojuego.
+        Explora los cinco territorios vivos e implacables gobernados por la naturaleza y la ley de los forajidos.
       </p>
     </header>
 
-    <!-- Tabs de Navegación por Región -->
-    <div class="region-tabs" role="tablist" aria-label="Regiones del mapa">
-      {regions.map((region, i) => (
-        <button 
-          class={`region-tab ${i === 0 ? 'active' : ''}`}
-          data-region={region.id}
-          role="tab"
-          aria-selected={i === 0 ? 'true' : 'false'}
-          aria-controls={`panel-${region.id}`}
-          id={`tab-${region.id}`}
-          style={`--tab-color: ${region.themeColor}`}
-        >
-          <span class="tab-icon">{region.icon}</span>
-          <span class="tab-name font-rdr">{region.name}</span>
-        </button>
-      ))}
-    </div>
+    <!-- Barra de Selección de Regiones Fija y de Alta Visibilidad -->
+    <nav class="region-nav" aria-label="Selector de regiones">
+      <div class="region-tabs" role="tablist">
+        {regions.map((region, i) => (
+          <button 
+            class={`region-tab ${i === 0 ? 'active' : ''}`}
+            data-region={region.id}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${region.id}`}
+            id={`tab-${region.id}`}
+            style={`--region-color: ${region.themeColor}; --region-accent: ${region.accentColor};`}
+          >
+            <span class="tab-num font-rdr">{region.number}</span>
+            <span class="tab-name font-rdr">{region.name}</span>
+          </button>
+        ))}
+      </div>
+    </nav>
 
-    <!-- Paneles de Región -->
-    <div class="region-panels">
+    <!-- Contenedor Principal de Región (Layout Compacto Max 580px) -->
+    <div class="region-showcase">
       {regions.map((region, i) => (
-        <div 
+        <article 
           class={`region-panel ${i === 0 ? 'active' : ''}`}
           id={`panel-${region.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${region.id}`}
           data-panel={region.id}
-          style={`--panel-color: ${region.themeColor}; --panel-accent: ${region.accentColor}; --panel-gradient: ${region.bgGradient}`}
+          style={`--region-color: ${region.themeColor}; --region-accent: ${region.accentColor};`}
         >
-          <!-- Fondo del Panel con video cinemático -->
-          <div class="panel-bg" style={`background: ${region.bgGradient}`}>
-            {/*
-              VIDEO CINEMÁTICO DE FONDO (implementación futura):
-              La etiqueta <video autoplay loop muted playsinline> se renderiza automáticamente
-              al asignar una ruta a `videoBg` en el array `regions` de arriba, por ejemplo:
-              videoBg: '/videos/ambarino-bg.mp4'
-
-              Mientras videoBg sea null, se muestra el gradiente + textura de respaldo.
-            */}
+          <!-- Video de Fondo con Overlay Gradiente Rockstar -->
+          <div class="panel-media-wrapper">
             {region.videoBg ? (
               <video
                 class="panel-video-bg"
@@ -147,153 +141,118 @@ const regions = [
                 muted
                 playsinline
                 aria-hidden="true"
-                poster={`/images/posters/${region.id}.jpg`}
-                 width={1280}
-  height={720}
+                width={1280}
+                height={720}
               >
                 <source src={region.videoBg} type="video/mp4" />
               </video>
             ) : (
-              <div class="panel-bg-gradient" style={`background: ${region.bgGradient}`}></div>
+              <div class="panel-gradient-fallback" style={`background: ${region.bgGradient}`}></div>
             )}
-            <div class="panel-bg-noise"></div>
+            <!-- Gradiente oscuro hacia la izquierda para máximo contraste de lectura -->
+            <div class="panel-media-overlay"></div>
+            <div class="panel-noise"></div>
           </div>
 
-          <!-- Contenido del Panel -->
-          <div class="panel-content">
-            <!-- Columna Izquierda: Info Principal -->
-            <div class="panel-left">
-              <div class="panel-icon-large">{region.icon}</div>
-              <div class="panel-meta">
-                <span class="panel-badge font-rdr" style={`color: ${region.themeColor}; border-color: ${region.themeColor}`}>
-                  REGIÓN
-                </span>
-                <h3 class="panel-name font-rdr">{region.name}</h3>
-                <p class="panel-subtitle">{region.subtitle}</p>
+          <!-- Grid de 2 Columnas Estilo GTA VI / Rockstar Games -->
+          <div class="panel-grid">
+            <!-- Columna Izquierda: Información de la Región -->
+            <div class="column-left">
+              <div class="region-header-meta">
+                <div class="region-pill font-rdr">
+                  <span class="pill-dot"></span>
+                  <span class="pill-text">TERRITORIO {region.number}</span>
+                </div>
+                <h3 class="region-title font-rdr">{region.name}</h3>
+                <span class="region-subtitle font-rdr">{region.subtitle}</span>
               </div>
-              <blockquote class="panel-tagline font-rdr">
-                "{region.tagline}"
+
+              <blockquote class="region-quote">
+                <span class="quote-bar"></span>
+                <span class="quote-text font-rdr">"{region.tagline}"</span>
               </blockquote>
-              <p class="panel-description">{region.description}</p>
-              <div class="panel-atmosphere">
-                <span class="atmosphere-label font-rdr">ATMÓSFERA:</span>
-                <span class="atmosphere-text">{region.atmosphere}</span>
+
+              <p class="region-description">{region.description}</p>
+
+              <div class="region-footer-meta">
+                <div class="atmosphere-badge">
+                  <span class="atmosphere-label font-rdr">CLIMA:</span>
+                  <span class="atmosphere-text">{region.atmosphere}</span>
+                </div>
+                <button
+                  class="cinema-play-btn font-rdr video-modal-trigger"
+                  data-video-src={region.videoBg}
+                  data-video-title={region.name}
+                  type="button"
+                  aria-label={`Ver cinemática completa de ${region.name}`}
+                >
+                  <span class="play-icon-triangle">▶</span>
+                  <span>VER CINEMÁTICA</span>
+                </button>
               </div>
             </div>
 
-            <!-- Columna Derecha: Datos Clave -->
-            <div class="panel-right">
-              <!-- Localizaciones Clave -->
-              <div class="data-card">
-                <h4 class="data-card-title font-rdr">
-                  <span class="data-icon">📍</span> Localizaciones
-                </h4>
-                <ul class="data-list">
-                  {region.keyLocations.map(loc => (
-                    <li class="data-item">{loc}</li>
-                  ))}
-                </ul>
-              </div>
+            <!-- Columna Derecha: Tarjeta Semi-transparente Oscura de Localizaciones y POIs -->
+            <div class="column-right">
+              <div class="rockstar-data-card">
+                <!-- Localizaciones Clave y Puntos de Interés -->
+                <div class="data-block">
+                  <div class="block-header">
+                    <span class="block-indicator">▪</span>
+                    <h4 class="block-title font-rdr">LOCALIZACIONES & PUNTOS DE INTERÉS</h4>
+                  </div>
+                  <ul class="locations-list">
+                    {region.keyLocations.map(loc => (
+                      <li class="location-item">
+                        <span class="loc-bullet"></span>
+                        <span class="loc-name">{loc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <!-- Personajes de la Región -->
-              <div class="data-card">
-                <h4 class="data-card-title font-rdr">
-                  <span class="data-icon">🤠</span> Forajidos en la Zona
-                </h4>
-                <ul class="data-list">
-                  {region.keyCharacters.map(char => (
-                    <li class="data-item char-item">{char}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <!-- Eventos Clave -->
-              <div class="data-card">
-                <h4 class="data-card-title font-rdr">
-                  <span class="data-icon">⚡</span> Eventos Clave
-                </h4>
-                <ul class="data-list">
-                  {region.keyEvents.map(ev => (
-                    <li class="data-item event-item">{ev}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <!-- Botón de Reproducción Cinemática con Audio -->
-              <div
-                class="video-trigger-card"
-                data-video-src={region.videoBg}
-                data-video-title={region.name}
-                role="button"
-                tabindex="0"
-                aria-label={`Ver vídeo cinemático de ${region.name}`}
-              >
-                <div class="video-trigger-inner">
-                  <div class="play-icon">▶</div>
-                  <div class="video-trigger-text">
-                    <span class="video-label font-rdr">REPRODUCIR CINEMÁTICA</span>
-                    <small class="video-sublabel">Ver clip de {region.name} en pantalla completa</small>
+                <!-- Forajidos y Figuras Clave -->
+                <div class="data-block">
+                  <div class="block-header">
+                    <span class="block-indicator">▪</span>
+                    <h4 class="block-title font-rdr">FORAJIDOS EN LA ZONA</h4>
+                  </div>
+                  <div class="characters-tags">
+                    {region.keyCharacters.map(char => (
+                      <span class="char-tag font-rdr">{char}</span>
+                    ))}
                   </div>
                 </div>
-              </div>
 
-              <!-- Galería de Videos Relacionados por Bioma -->
-              <div class="related-videos-section">
-                <h4 class="related-videos-title font-rdr">
-                  <span class="related-icon">🎬</span> VIDEOS DE OTROS BIOMAS
-                </h4>
-                <div class="related-videos-grid">
-                  {regions
-                    .filter(r => r.id !== region.id)
-                    .map(otherRegion => (
-                      <div
-                        class="related-video-card"
-                        data-video-src={otherRegion.videoBg}
-                        data-video-title={otherRegion.name}
-                        role="button"
-                        tabindex="0"
-                        aria-label={`Ver vídeo de ${otherRegion.name}`}
-                        style={`--card-color: ${otherRegion.themeColor}`}
-                      >
-                        <div class="related-video-thumbnail">
-                          <video
-                            class="thumbnail-video"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                            aria-hidden="true"
-                            width={320}
-                            height={180}
-                          >
-                            <source src={otherRegion.thumbnail} type="video/mp4" />
-                          </video>
-                          <div class="thumbnail-overlay">
-                            <span class="thumbnail-icon">{otherRegion.icon}</span>
-                            <span class="thumbnail-title">{otherRegion.name}</span>
-                          </div>
-                        </div>
-                        <div class="related-video-info">
-                          <span class="related-region-name font-rdr">{otherRegion.name}</span>
-                          <small class="related-region-subtitle">{otherRegion.subtitle}</small>
-                        </div>
-                      </div>
+                <!-- Eventos Notables de la Región -->
+                <div class="data-block">
+                  <div class="block-header">
+                    <span class="block-indicator">▪</span>
+                    <h4 class="block-title font-rdr">EVENTOS DESTACADOS</h4>
+                  </div>
+                  <ul class="events-list">
+                    {region.keyEvents.map(event => (
+                      <li class="event-item">
+                        <span class="event-bullet">›</span>
+                        <span class="event-name">{event}</span>
+                      </li>
                     ))}
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>
 
-  <!-- Modal para ver el video completo con sonido -->
+  <!-- Modal para ver el video completo -->
   <div class="video-modal-overlay" id="worldVideoModal" aria-hidden="true">
     <div class="video-modal-container">
       <button class="video-modal-close" id="closeWorldVideoModal" aria-label="Cerrar video">&times;</button>
       <div class="video-modal-header">
-        <span class="video-modal-badge font-rdr">CINEMÁTICA DE REGIONAL</span>
+        <span class="video-modal-badge font-rdr">CINEMÁTICA REGIONAL</span>
         <h3 class="video-modal-title font-rdr" id="worldVideoTitle">Ambarino</h3>
       </div>
       <div class="video-modal-wrapper">
@@ -306,155 +265,179 @@ const regions = [
 </section>
 
 <style>
+  /* ── Estructura General ─────────────────────────────────────── */
   .worldmap-section {
-    padding: 7rem 2rem;
-    background: linear-gradient(to bottom, #111111 0%, #0d0d0d 50%, #111111 100%);
+    padding: 5rem 1.5rem;
+    background: #0a0a0a;
+    background: radial-gradient(circle at 50% 10%, #161616 0%, #090909 70%, #050505 100%);
     position: relative;
+    overflow: hidden;
   }
 
   .worldmap-container {
-    max-width: 1400px;
+    max-width: 1320px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: 1.5rem;
   }
 
-  /* ── Encabezado ─────────────────────────────────────────────── */
+  /* ── Encabezado de Sección ───────────────────────────────────── */
   .worldmap-header {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.5rem;
   }
 
   .worldmap-badge {
-    color: #ffd700;
-    font-size: 0.9rem;
+    color: #cc0000;
+    font-size: 0.85rem;
     letter-spacing: 3px;
-    border: 1px solid #ffd700;
-    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(204, 0, 0, 0.5);
+    padding: 0.3rem 0.9rem;
     border-radius: 2px;
-    background: rgba(255, 215, 0, 0.08);
+    background: rgba(204, 0, 0, 0.12);
     display: inline-block;
   }
 
   .worldmap-title {
-    font-size: 2.8rem;
+    font-size: 2.5rem;
     color: #ffffff;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
+    line-height: 1.1;
+    margin: 0;
   }
 
   .worldmap-subtitle {
-    font-size: 1.1rem;
-    color: #aaaaaa;
-    max-width: 640px;
-    line-height: 1.7;
-    font-weight: 300;
+    font-size: 0.95rem;
+    color: #a0a0a0;
+    max-width: 580px;
+    line-height: 1.5;
+    margin: 0;
   }
 
-  /* ── Tabs de Navegación ─────────────────────────────────────── */
-  .region-tabs {
+  /* ── Barra de Selección de Regiones (Pestañas de Alta Visibilidad en 1 Sola Fila) ─── */
+  .region-nav {
     display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
     justify-content: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding-bottom: 0;
+    width: 100%;
+    z-index: 10;
+  }
+
+  .region-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 1100px;
+    background: #151515;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
   }
 
   .region-tab {
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    color: #888888;
-    padding: 0.85rem 1.6rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #d8d8d8;
+    padding: 0.65rem 0.5rem;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    margin-bottom: -1px;
-    border-radius: 4px 4px 0 0;
-    position: relative;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 4px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
   }
 
   .region-tab:hover {
-    color: #eeeeee;
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateY(-2px);
+    color: #ffffff;
+    background: rgba(204, 0, 0, 0.25);
+    border-color: rgba(204, 0, 0, 0.6);
+    transform: translateY(-1px);
   }
 
   .region-tab.active {
     color: #ffffff;
-    border-bottom-color: var(--tab-color);
-    background: rgba(255, 255, 255, 0.06);
-    text-shadow: 0 0 15px var(--tab-color);
+    background: #cc0000;
+    border-color: #ff3333;
+    box-shadow: 0 0 16px rgba(204, 0, 0, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.2);
   }
 
-  .tab-icon {
-    font-size: 1.1rem;
-    line-height: 1;
+  .tab-num {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    color: #ff9999;
+  }
+
+  .region-tab.active .tab-num {
+    color: #ffffff;
+    opacity: 1;
+    font-weight: bold;
   }
 
   .tab-name {
-    font-size: 0.95rem;
-    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: bold;
   }
 
-  /* ── Paneles de Región ──────────────────────────────────────── */
-  .region-panels {
+  /* ── Contenedor Showcase de Región (Max Height 580px / 75vh) ─── */
+  .region-showcase {
     position: relative;
-    min-height: 520px;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 0, 0, 0.6);
+    background: #000000;
   }
 
   .region-panel {
     display: none;
     position: relative;
-    border-radius: 2px;
+    width: 100%;
+    height: 580px;
+    max-height: 580px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-top: 3px solid var(--panel-color);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 80px rgba(0, 0, 0, 0.5), inset 0 0 100px rgba(0, 0, 0, 0.5);
-    animation: panelFadeIn 0.45s ease forwards;
   }
 
   .region-panel.active {
     display: block;
+    animation: rockstarFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  @keyframes panelFadeIn {
+  @keyframes rockstarFade {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: scale(0.99);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: scale(1);
     }
   }
 
-  /* Fondo del panel */
-  .panel-bg {
+  /* ── Fondo de Media (Video + Gradiente hacia la izquierda) ───── */
+  .panel-media-wrapper {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     z-index: 1;
+    overflow: hidden;
   }
 
-  /* Gradiente de respaldo mientras no haya video asignado */
-  .panel-bg-gradient {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Estructura video (lista para implementación futura) */
   .panel-video-bg {
     position: absolute;
     top: 0;
@@ -462,382 +445,315 @@ const regions = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.35;
-    filter: brightness(0.5) sepia(0.2);
+    opacity: 0.85;
+    filter: brightness(0.9) contrast(1.05);
   }
 
-  /* Noise texture overlay */
-  .panel-bg-noise {
+  .panel-gradient-fallback {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
-    opacity: 0.4;
+  }
+
+  /* Gradiente oscuro hacia la izquierda: linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.4)) */
+  .panel-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.82) 42%, rgba(0, 0, 0, 0.4) 100%),
+      linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 35%);
     pointer-events: none;
   }
 
-  /* Contenido del Panel */
-  .panel-content {
+  .panel-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── Grid 2 Columnas Desktop ────────────────────────────────── */
+  .panel-grid {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 0;
-    min-height: 520px;
-  }
-
-  /* ── Columna Izquierda ──────────────────────────────────────── */
-  .panel-left {
-    padding: 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .panel-icon-large {
-    font-size: 3.5rem;
-    line-height: 1;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
-  }
-
-  .panel-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .panel-badge {
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    border: 1px solid;
-    padding: 0.2rem 0.6rem;
-    border-radius: 2px;
-    display: inline-block;
-    width: fit-content;
-    background: rgba(0,0,0,0.4);
-  }
-
-  .panel-name {
-    font-size: 2.6rem;
-    color: #ffffff;
-    letter-spacing: 2px;
-    line-height: 1.1;
-    text-shadow: 0 4px 15px rgba(0,0,0,0.9);
-  }
-
-  .panel-subtitle {
-    font-size: 1rem;
-    color: var(--panel-color);
-    letter-spacing: 1px;
-    font-weight: 500;
-  }
-
-  .panel-tagline {
-    font-size: 1rem;
-    color: #aaaaaa;
-    letter-spacing: 1.5px;
-    line-height: 1.6;
-    border-left: 3px solid var(--panel-color);
-    padding-left: 1rem;
-    margin: 0.2rem 0;
-  }
-
-  .panel-description {
-    font-size: 1rem;
-    color: #cccccc;
-    line-height: 1.75;
-    font-weight: 300;
-  }
-
-  .panel-atmosphere {
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(255,255,255,0.07);
-    padding: 0.8rem 1rem;
-    border-radius: 3px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .atmosphere-label {
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    color: #888888;
-    letter-spacing: 1.5px;
-  }
-
-  .atmosphere-text {
-    font-size: 0.9rem;
-    color: #dddddd;
-  }
-
-  /* ── Columna Derecha ────────────────────────────────────────── */
-  .panel-right {
-    padding: 2.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-    background: rgba(0,0,0,0.3);
-  }
-
-  .data-card {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-left: 3px solid var(--panel-color);
-    padding: 1rem 1.2rem;
-    border-radius: 2px;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .data-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.2rem;
     height: 100%;
-    background: linear-gradient(90deg, transparent, var(--panel-accent), transparent);
-    opacity: 0;
-    transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-  }
-
-  .data-card:hover {
-    border-left-color: var(--panel-color);
-    background: rgba(0, 0, 0, 0.65);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 20px var(--panel-accent);
-  }
-
-  .data-card:hover::before {
-    left: 100%;
-    opacity: 0.15;
-  }
-
-  .data-card:hover .data-item {
-    color: #ffffff;
-  }
-
-  .data-card-title {
-    font-size: 0.85rem;
-    color: #aaaaaa;
-    letter-spacing: 1.5px;
-    margin-bottom: 0.6rem;
-    display: flex;
+    padding: 2.2rem 2.8rem;
     align-items: center;
-    gap: 0.4rem;
+    box-sizing: border-box;
   }
 
-  .data-icon {
-    font-size: 1rem;
-  }
-
-  .data-list {
-    list-style: none;
+  /* ── Columna Izquierda (Info de la Región) ───────────────────── */
+  .column-left {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .data-item {
-    font-size: 0.9rem;
-    color: #dddddd;
-    padding-left: 0.8rem;
-    position: relative;
-  }
-
-  .data-item::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--panel-color);
-    opacity: 0.8;
-  }
-
-  .char-item::before { content: '🤠'; font-size: 0.75rem; top: 2px; }
-  .event-item::before { content: '⚡'; font-size: 0.75rem; top: 2px; }
-
-  /* ── Botón de Reproducción Cinemática ────────────────────────── */
-  .video-trigger-card {
-    border: 1px solid rgba(204, 0, 0, 0.4);
-    border-radius: 4px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    background: rgba(204, 0, 0, 0.12);
-    padding: 0.9rem 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
-  .video-trigger-card:hover {
-    border-color: #ff3333;
-    background: rgba(204, 0, 0, 0.25);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(204, 0, 0, 0.4);
-  }
-
-  .video-trigger-inner {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .play-icon {
-    width: 42px;
-    height: 42px;
-    background: var(--panel-color, #cc0000);
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
+    gap: 0.9rem;
+    max-height: 100%;
     justify-content: center;
-    font-size: 1rem;
-    color: #ffffff;
-    padding-left: 3px;
-    flex-shrink: 0;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   }
 
-  .video-trigger-card:hover .play-icon {
-    transform: scale(1.1);
-    box-shadow: 0 0 20px var(--panel-accent, rgba(255, 0, 0, 0.8));
-  }
-
-  .video-trigger-text {
+  .region-header-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.25rem;
   }
 
-  .video-label {
-    font-size: 0.85rem;
-    color: #ffffff;
-    letter-spacing: 1.5px;
-    font-weight: bold;
-  }
-
-  .video-sublabel {
-    color: #aaaaaa;
-    font-size: 0.75rem;
-  }
-
-  /* ── Galería de Videos Relacionados ───────────────────────────── */
-  .related-videos-section {
-    margin-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 1.5rem;
-  }
-
-  .related-videos-title {
-    font-size: 0.9rem;
-    color: #ffffff;
+  .region-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    padding: 0.2rem 0.65rem;
+    width: fit-content;
+    font-size: 0.72rem;
     letter-spacing: 2px;
-    margin-bottom: 1rem;
+    color: #e5e5e5;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    background: #cc0000;
+    border-radius: 50%;
+  }
+
+  .region-title {
+    font-size: 2.8rem;
+    color: #ffffff;
+    letter-spacing: 2.5px;
+    line-height: 1;
+    margin: 0;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+  }
+
+  .region-subtitle {
+    font-size: 0.9rem;
+    color: var(--region-color, #e5a93c);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  }
+
+  .region-quote {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.1rem 0;
+    padding: 0.4rem 0;
+  }
+
+  .quote-bar {
+    width: 3px;
+    height: 100%;
+    min-height: 1.4rem;
+    background: #cc0000;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .quote-text {
+    font-size: 0.95rem;
+    color: #f0f0f0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.35;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .region-description {
+    font-size: 0.9rem;
+    color: #c4c4c4;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 540px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  .region-footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.2rem;
+  }
+
+  .atmosphere-badge {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 0.35rem 0.7rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: fit-content;
   }
 
-  .related-icon {
-    font-size: 1.1rem;
+  .atmosphere-label {
+    color: #cc0000;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    font-weight: bold;
   }
 
-  .related-videos-grid {
+  .cinema-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(204, 0, 0, 0.9);
+    border: 1px solid #ff3b30;
+    color: #ffffff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    letter-spacing: 1.8px;
+    width: fit-content;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+  }
+
+  .cinema-play-btn:hover {
+    background: #cc0000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(204, 0, 0, 0.65);
+    border-color: #ffffff;
+  }
+
+  .play-icon-triangle {
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  /* ── Columna Derecha (Tarjeta Semi-transparente Oscura) ───────── */
+  .column-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+  }
+
+  .rockstar-data-card {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #cc0000;
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .data-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .block-indicator {
+    color: #cc0000;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+
+  .block-title {
+    font-size: 0.75rem;
+    color: #e5e5e5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  /* Lista de Localizaciones */
+  .locations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.8rem;
+    gap: 0.35rem 0.8rem;
   }
 
-  .related-video-card {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 4px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  .location-item {
     display: flex;
-    flex-direction: column;
-  }
-
-  .related-video-card:hover {
-    border-color: var(--card-color);
-    background: rgba(0, 0, 0, 0.65);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px var(--card-color);
-  }
-
-  .related-video-thumbnail {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #000;
-  }
-
-  .thumbnail-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.6;
-    filter: brightness(0.7);
-  }
-
-  .thumbnail-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
-    z-index: 2;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: #d1d1d1;
   }
 
-  .thumbnail-icon {
-    font-size: 1.8rem;
-    margin-bottom: 0.3rem;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  .loc-bullet {
+    width: 5px;
+    height: 5px;
+    background: #cc0000;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 
-  .thumbnail-title {
-    font-size: 0.85rem;
-    color: #ffffff;
+  /* Tags de Personajes */
+  .characters-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .char-tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+    font-size: 0.72rem;
     letter-spacing: 1px;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+  }
+
+  .char-tag:hover {
+    background: rgba(204, 0, 0, 0.2);
+    border-color: rgba(204, 0, 0, 0.5);
+    color: #ffffff;
+  }
+
+  /* Lista de Eventos */
+  .events-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .event-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: #b8b8b8;
+    line-height: 1.35;
+  }
+
+  .event-bullet {
+    color: #cc0000;
     font-weight: bold;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-  }
-
-  .related-video-info {
-    padding: 0.7rem;
-    background: rgba(0, 0, 0, 0.3);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .related-region-name {
-    font-size: 0.85rem;
-    color: #ffffff;
-    letter-spacing: 1px;
-    display: block;
-    margin-bottom: 0.2rem;
-  }
-
-  .related-region-subtitle {
-    font-size: 0.7rem;
-    color: #aaaaaa;
-    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    flex-shrink: 0;
   }
 
   /* ── Modal de Video Cinemático ───────────────────────────────── */
@@ -848,8 +764,8 @@ const regions = [
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 9999;
     display: flex;
     align-items: center;
@@ -858,6 +774,7 @@ const regions = [
     pointer-events: none;
     transition: opacity 0.35s ease;
     padding: 1.5rem;
+    box-sizing: border-box;
   }
 
   .video-modal-overlay.open {
@@ -873,7 +790,7 @@ const regions = [
     width: 100%;
     max-width: 960px;
     position: relative;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 50px rgba(204, 0, 0, 0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 50px rgba(204, 0, 0, 0.3);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -886,10 +803,10 @@ const regions = [
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ffffff;
-    font-size: 2rem;
+    font-size: 1.8rem;
     line-height: 1;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     cursor: pointer;
     display: flex;
@@ -906,20 +823,23 @@ const regions = [
   }
 
   .video-modal-header {
-    padding: 1.2rem 1.5rem 0.8rem;
+    padding: 1rem 1.5rem 0.6rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .video-modal-badge {
     color: #cc0000;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.2rem;
   }
 
   .video-modal-title {
     color: #ffffff;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     letter-spacing: 2px;
+    margin: 0;
   }
 
   .video-modal-wrapper {
@@ -935,26 +855,71 @@ const regions = [
     object-fit: contain;
   }
 
-  @media (max-width: 900px) {
-    .panel-content {
-      grid-template-columns: 1fr;
-    }
-    .panel-left {
-      border-right: none;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+  /* ── Responsive Adaptations ─────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .panel-grid {
       padding: 2rem;
+      gap: 1.5rem;
     }
-    .panel-right {
-      padding: 2rem;
+    .region-title {
+      font-size: 2.2rem;
     }
-    .worldmap-title {
-      font-size: 2rem;
+  }
+
+  @media (max-width: 860px) {
+    .region-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 0.4rem 0.5rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .region-tabs::-webkit-scrollbar {
+      display: none;
     }
     .region-tab {
-      padding: 0.7rem 1rem;
+      flex: 0 0 auto;
+      width: auto;
+      padding: 0.55rem 1rem;
     }
-    .related-videos-grid {
+    .region-panel {
+      height: auto;
+      max-height: none;
+    }
+    .panel-grid {
       grid-template-columns: 1fr;
+      padding: 1.8rem 1.4rem;
+      gap: 1.6rem;
+    }
+    .panel-media-overlay {
+      background: 
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.92) 100%);
+    }
+    .locations-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .worldmap-section {
+      padding: 3.5rem 1rem;
+    }
+    .worldmap-title {
+      font-size: 1.8rem;
+    }
+    .region-tab {
+      padding: 0.5rem 0.85rem;
+    }
+    .tab-name {
+      font-size: 0.8rem;
+    }
+    .region-title {
+      font-size: 1.9rem;
+    }
+    .rockstar-data-card {
+      padding: 1.2rem;
     }
   }
 </style>
@@ -990,29 +955,20 @@ const regions = [
         bgVideo.play().catch(() => {});
       }
 
-      // Animar elementos internos del panel al activarse
-      gsap.from(activePanel.querySelectorAll('.data-card, .video-trigger-card'), {
-        duration: 0.5,
-        x: 20,
-        opacity: 0,
-        stagger: 0.1,
-        ease: 'power2.out',
-        delay: 0.15
-      });
-
-      gsap.from(activePanel.querySelector('.panel-name'), {
-        duration: 0.6,
-        y: 15,
+      // Micro-animación Rockstar con GSAP
+      gsap.from(activePanel.querySelector('.region-title'), {
+        duration: 0.45,
+        y: 12,
         opacity: 0,
         ease: 'power2.out'
       });
 
-      gsap.from(activePanel.querySelector('.panel-description'), {
-        duration: 0.7,
-        y: 10,
+      gsap.from(activePanel.querySelector('.rockstar-data-card'), {
+        duration: 0.5,
+        x: 18,
         opacity: 0,
         ease: 'power2.out',
-        delay: 0.2
+        delay: 0.1
       });
     }
   }
@@ -1024,7 +980,7 @@ const regions = [
     });
   });
 
-  // Soporte de teclado (accesibilidad)
+  // Accesibilidad con teclado (Flechas izquierda / derecha)
   tabs.forEach((tab, i) => {
     tab.addEventListener('keydown', (e: Event) => {
       const ke = e as KeyboardEvent;
@@ -1040,12 +996,12 @@ const regions = [
     });
   });
 
-  // ─── Modal de Video Cinemático con Audio ──────────────────────────────────
+  // ─── Modal de Video Cinemático ──────────────────────────────────────────
   const videoModal = document.getElementById('worldVideoModal');
   const modalPlayer = document.getElementById('worldModalPlayer') as HTMLVideoElement | null;
   const modalTitle = document.getElementById('worldVideoTitle');
   const closeModalBtn = document.getElementById('closeWorldVideoModal');
-  const videoTriggers = document.querySelectorAll('.video-trigger-card, .related-video-card');
+  const videoTriggers = document.querySelectorAll('.video-modal-trigger');
 
   videoTriggers.forEach(trigger => {
     const handleOpen = () => {
@@ -1062,13 +1018,6 @@ const regions = [
     };
 
     trigger.addEventListener('click', handleOpen);
-    trigger.addEventListener('keydown', (e: Event) => {
-      const ke = e as KeyboardEvent;
-      if (ke.key === 'Enter' || ke.key === ' ') {
-        ke.preventDefault();
-        handleOpen();
-      }
-    });
   });
 
   function closeVideoModal() {
@@ -1094,3 +1043,4 @@ const regions = [
     }
   });
 </script>
+

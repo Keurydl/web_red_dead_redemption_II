@@ -1,0 +1,159 @@
+---
+
+---
+
+<div id="preloader" class="preloader">
+  <div class="preloader-content">
+    <!-- Logo de Rockstar Games estilo RDR2 (R★) -->
+    <div class="preloader-logo">
+      <img
+        src="/assets/Imagenes/Logo/logo-rockstar.png"
+        alt="Rockstar Games Logo"
+        class="rockstar-logo"
+      />
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="preloader-progress">
+      <div class="preloader-progress-bar" id="preloaderProgressBar"></div>
+    </div>
+
+    <!-- Texto de carga -->
+    <p class="preloader-text font-rdr">CARGANDO MUNDO...</p>
+  </div>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0b0b0b;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .preloader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .preloader-logo {
+    width: 150px;
+    height: 150px;
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+
+  .rockstar-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .preloader-progress {
+    width: 200px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .preloader-progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #cc0000;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  .preloader-text {
+    color: #aaaaaa;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulseGlow {
+    0% {
+      filter: drop-shadow(0 0 5px rgba(204, 0, 0, 0.5));
+    }
+    50% {
+      filter: drop-shadow(0 0 15px rgba(204, 0, 0, 0.8));
+    }
+    100% {
+      filter: drop-shadow(0 0 5px rgba(204, 0, 0, 0.5));
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+
+  // Función para simular progreso de carga
+  function simulateProgress() {
+    const progressBar = document.getElementById("preloaderProgressBar");
+    if (!progressBar) {
+      return;
+    }
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.random() * 15;
+      if (progress > 90) {
+        clearInterval(interval);
+      }
+      progressBar.style.width = `${progress}%`;
+    }, 300);
+  }
+
+  // Reiniciar el preloader para que siempre aparezca al recargar
+  function resetPreloader() {
+    const preloader = document.getElementById("preloader");
+    if (preloader) {
+      preloader.style.opacity = "1";
+      preloader.style.display = "flex";
+      preloader.style.pointerEvents = "auto";
+      preloader.style.transform = "translateY(0)";
+    }
+
+    const progressBar = document.getElementById("preloaderProgressBar");
+    if (progressBar) {
+      progressBar.style.width = "0%";
+    }
+  }
+
+  // Iniciar simulación de progreso y reiniciar el preloader
+  resetPreloader();
+  simulateProgress();
+
+  // Detectar cuando la página y todos los assets han cargado
+  window.addEventListener("load", () => {
+    // Esperar 500ms adicionales para asegurar que todo esté listo
+    setTimeout(() => {
+      const preloader = document.getElementById("preloader");
+
+      // Animación de salida con GSAP
+      gsap.to(preloader, {
+        autoAlpha: 0,
+        y: -50,
+        duration: 1,
+        ease: "power2.inOut",
+        onComplete: () => {
+          if (preloader) {
+            preloader.style.pointerEvents = "none";
+            preloader.style.display = "none";
+          }
+        },
+      });
+    }, 500);
+  });
+</script>

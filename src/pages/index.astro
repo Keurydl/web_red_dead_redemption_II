@@ -695,64 +695,36 @@ const dutch =
   });
 
   // ─── WorldMap: Animaciones del Mapa de Regiones ───────────────────────────
-  gsap.from(".worldmap-badge", {
+  gsap.from(".worldmap-header", {
     scrollTrigger: {
       trigger: ".worldmap-header",
       start: "top 85%",
-    },
-    duration: 0.7,
-    y: 20,
-    opacity: 0,
-    ease: "power2.out",
-  });
-
-  gsap.from(".worldmap-title", {
-    scrollTrigger: {
-      trigger: ".worldmap-header",
-      start: "top 85%",
-    },
-    duration: 1,
-    y: 35,
-    opacity: 0,
-    ease: "power3.out",
-    delay: 0.15,
-  });
-
-  // Los tabs de regiones entran en stagger como botones de menú
-  gsap.from(".region-tab", {
-    scrollTrigger: {
-      trigger: ".region-tabs",
-      start: "top 88%",
-    },
-    duration: 0.5,
-    y: 15,
-    opacity: 0,
-    stagger: 0.1,
-    ease: "power2.out",
-  });
-
-  // El panel activo entra con un efecto de zoom sutil
-  gsap.from(".region-panel.active", {
-    scrollTrigger: {
-      trigger: ".region-panels",
-      start: "top 80%",
     },
     duration: 0.8,
-    scale: 0.98,
+    y: 25,
     opacity: 0,
     ease: "power2.out",
   });
 
-  // Las tarjetas de datos del mapa entran en stagger al hacer scroll
-  gsap.from(".region-panel.active .data-card", {
+  gsap.from(".region-nav", {
     scrollTrigger: {
-      trigger: ".region-panels",
-      start: "top 75%",
+      trigger: ".region-nav",
+      start: "top 88%",
     },
     duration: 0.6,
-    y: 30,
+    y: 15,
     opacity: 0,
-    stagger: 0.12,
+    ease: "power2.out",
+  });
+
+  gsap.from(".region-showcase", {
+    scrollTrigger: {
+      trigger: ".region-showcase",
+      start: "top 82%",
+    },
+    duration: 0.7,
+    opacity: 0,
+    y: 20,
     ease: "power2.out",
   });
 
