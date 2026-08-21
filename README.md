@@ -176,7 +176,7 @@ Este sitio web incluye las siguientes secciones interactivas:
 ---
 
 ## 🤝 Contribuir
-¡Las contribuciones son bienvenidas! Si deseas colaborar con este proyecto, sigue estos pasos:
+Si deseas colaborar con este proyecto, sigue estos pasos:
 
 1. **Haz un fork** del repositorio (si está en GitHub).
 2. **Crea una rama** para tu contribución:
@@ -206,11 +206,10 @@ Este sitio web incluye las siguientes secciones interactivas:
 
 ---
 
-## 📧 Contacto
-Si tienes alguna pregunta, sugerencia o encuentras un error, no dudes en:
-- Abrir un **issue** en el repositorio (si está disponible).
-- Contactarme directamente (si hay información de contacto disponible).
+## 👀 Preview
+
+<img width="1892" height="868" alt="image" src="https://github.com/user-attachments/assets/1c4f9ffd-c6cd-4b0f-84d3-2653caca562f" />
+
+ [https://red-dead-redemption-ii.vercel.app/](https://red-dead-redemption-ii.vercel.app/)
 
 ---
-
-¡Disfruta explorando el mundo de *Red Dead Redemption II*! 🤠🔥
