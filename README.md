@@ -20,10 +20,6 @@
 ---
 
 ## 🛠️ Tecnologías Utilizadas
-
----
-
-## 🛠️ Tecnologías Utilizadas
 Este proyecto fue construido con las siguientes herramientas y tecnologías:
 
 | Tecnología | Descripción | Documentación |
@@ -34,10 +30,6 @@ Este proyecto fue construido con las siguientes herramientas y tecnologías:
 | **[Swiper.js](https://swiperjs.com/)** | Librería para crear carruseles y sliders interactivos. | [📖 Docs](https://swiperjs.com/react) |
 | **[GSAP](https://greensock.com/gsap/)** | Librería para animaciones avanzadas. | [📖 Docs](https://greensock.com/docs/) |
 | **[Vercel](https://vercel.com/)** | Plataforma de despliegue para alojar el sitio web. | [📖 Docs](https://vercel.com/docs) |
-
----
-
-## ⚙️ Requisitos Previos
 
 ---
 
